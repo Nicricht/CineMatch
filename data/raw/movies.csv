@@ -1,0 +1,101 @@
+movie_id,title,year,genres,keywords,poster_url
+1,Toy Story,1995,Animation|Adventure|Comedy,toys friendship imagination childhood family,https://image.tmdb.org/t/p/w500/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg
+2,Finding Nemo,2003,Animation|Adventure|Comedy,ocean father son journey underwater family,https://image.tmdb.org/t/p/w500/ggQ6o8X5984OCh3kZi2UIJQJY5y.jpg
+3,The Incredibles,2004,Animation|Action|Adventure,superhero family secret identity teamwork action,https://image.tmdb.org/t/p/w500/2LqaLgk4Z226KkgPJuiOQ58wvrm.jpg
+4,Up,2009,Animation|Adventure|Comedy,balloon house elderly friendship journey adventure,https://image.tmdb.org/t/p/w500/vpbaStTMt8qqXaEgnOR2EE4DNJk.jpg
+5,Coco,2017,Animation|Adventure|Family,music ancestors memory family mexican culture,https://image.tmdb.org/t/p/w500/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg
+6,Inside Out,2015,Animation|Comedy|Family,emotions childhood mind family growing up,https://image.tmdb.org/t/p/w500/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg
+7,Ratatouille,2007,Animation|Comedy|Family,cooking chef paris talent food ambition,https://image.tmdb.org/t/p/w500/t3vaWRPSf6WjDSamIkKDs1iQWna.jpg
+8,How to Train Your Dragon,2010,Animation|Adventure|Fantasy,dragons friendship vikings courage flying,https://image.tmdb.org/t/p/w500/ygGmAO60t8GyqUo9xYeYxSZAR3b.jpg
+9,Shrek,2001,Animation|Adventure|Comedy,fairy tale ogre friendship humor fantasy,https://image.tmdb.org/t/p/w500/dyhaB19AICF7TO7CK2aD6KfymnQ.jpg
+10,Zootopia,2016,Animation|Adventure|Comedy,animals city detective prejudice mystery,https://image.tmdb.org/t/p/w500/hlK0e0wAQ3VLuJcsfIYPvb4JVud.jpg
+11,Spider-Man Into the Spider-Verse,2018,Animation|Action|Adventure,superhero multiverse identity comic action,https://image.tmdb.org/t/p/w500/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg
+12,The Lion King,1994,Animation|Adventure|Drama,lion kingdom family responsibility destiny,https://image.tmdb.org/t/p/w500/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg
+13,Frozen,2013,Animation|Adventure|Comedy,sisters ice magic family kingdom music,https://image.tmdb.org/t/p/w500/kgwjIb2JDHRhNk13lmSxiClFjVk.jpg
+14,Moana,2016,Animation|Adventure|Comedy,ocean island voyage courage mythology,https://image.tmdb.org/t/p/w500/vNJFiwtsl7Twww7C0uM4qPnygNw.jpg
+15,WALL-E,2008,Animation|Adventure|Sci-Fi,robot space earth environment love future,https://image.tmdb.org/t/p/w500/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg
+16,Kung Fu Panda,2008,Animation|Action|Adventure,martial arts panda training destiny comedy,https://image.tmdb.org/t/p/w500/wWt4JYXTg5Wr3xBW2phBrMKgp3x.jpg
+17,The Matrix,1999,Action|Sci-Fi,reality simulation artificial intelligence rebellion hacker,https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg
+18,Inception,2010,Action|Adventure|Sci-Fi,dreams subconscious heist mind reality,https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg
+19,Interstellar,2014,Adventure|Drama|Sci-Fi,space time relativity family survival planets,https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg
+20,Blade Runner 2049,2017,Drama|Mystery|Sci-Fi,android identity memory future detective,https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg
+21,Arrival,2016,Drama|Mystery|Sci-Fi,aliens language communication time science,https://image.tmdb.org/t/p/w500/x2FJsf1ElAgr63Y3PNPtJrcmpoe.jpg
+22,Dune,2021,Adventure|Drama|Sci-Fi,desert planet prophecy politics survival,https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg
+23,Mad Max Fury Road,2015,Action|Adventure|Sci-Fi,post apocalyptic chase desert survival rebellion,https://image.tmdb.org/t/p/w500/8tZYtuWezp8JbcsvHYO0O46tFbo.jpg
+24,Terminator 2 Judgment Day,1991,Action|Sci-Fi|Thriller,cyborg time travel artificial intelligence future,https://image.tmdb.org/t/p/w500/5M0j0B18abtBI5gi2RhfjjurTqb.jpg
+25,Jurassic Park,1993,Adventure|Sci-Fi|Thriller,dinosaurs island science park survival,https://image.tmdb.org/t/p/w500/oU7Oq2kFAAlGqbU4VoAE36g4hoI.jpg
+26,Avatar,2009,Action|Adventure|Sci-Fi,alien planet nature colonization conflict,https://image.tmdb.org/t/p/w500/kyeqWdyUXW608qlYkRqosgbbJyK.jpg
+27,Guardians of the Galaxy,2014,Action|Adventure|Comedy,space team aliens music humor,https://image.tmdb.org/t/p/w500/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg
+28,Iron Man,2008,Action|Adventure|Sci-Fi,technology armor inventor superhero origin,https://image.tmdb.org/t/p/w500/78lPtwv72eTNqFW9COBYI0dWDJa.jpg
+29,The Dark Knight,2008,Action|Crime|Drama,batman joker crime city justice,https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg
+30,Batman Begins,2005,Action|Crime|Drama,batman origin fear crime justice,https://image.tmdb.org/t/p/w500/4MpN4kIEqUjW8OPtOQJXlTdHiJV.jpg
+31,John Wick,2014,Action|Crime|Thriller,assassin revenge underworld action,https://image.tmdb.org/t/p/w500/fZPSd91yGE9fCcCe6OoQr6E3Bev.jpg
+32,Mission Impossible Fallout,2018,Action|Adventure|Thriller,spy espionage stunts global mission,https://image.tmdb.org/t/p/w500/AkJQpZp9WoNdj7pLYSj1L0RcMMN.jpg
+33,Top Gun Maverick,2022,Action|Drama,aviation pilots training rivalry,https://image.tmdb.org/t/p/w500/62HCnUTziyWcpDaBO2i1DX17ljH.jpg
+34,Gladiator,2000,Action|Adventure|Drama,rome empire arena revenge honor,https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg
+35,The Lord of the Rings The Fellowship of the Ring,2001,Adventure|Drama|Fantasy,ring fellowship middle earth quest magic,https://image.tmdb.org/t/p/w500/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg
+36,Harry Potter and the Sorcerers Stone,2001,Adventure|Family|Fantasy,wizard school magic friendship destiny,https://image.tmdb.org/t/p/w500/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg
+37,Pirates of the Caribbean The Curse of the Black Pearl,2003,Action|Adventure|Fantasy,pirates treasure sea curse adventure,https://image.tmdb.org/t/p/w500/z8onk7LV9Mmw6zKz4hT6pzzvmvl.jpg
+38,The Princess Bride,1987,Adventure|Comedy|Fantasy,fairy tale romance swordplay humor,https://image.tmdb.org/t/p/w500/6i6qd9qycfWtQyPwj9Y9q9BlMpx.jpg
+39,Pans Labyrinth,2006,Drama|Fantasy|War,fairy tale fantasy war imagination dark,https://image.tmdb.org/t/p/w500/2VVhikIxoztAXEDQZLOdtBsu6vf.jpg
+40,The Shawshank Redemption,1994,Drama,prison friendship hope freedom perseverance,https://image.tmdb.org/t/p/w500/lyQBXzOQSuE59IsHyhrp0qIiPAz.jpg
+41,Forrest Gump,1994,Drama|Romance,life history friendship love journey,https://image.tmdb.org/t/p/w500/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg
+42,The Green Mile,1999,Crime|Drama|Fantasy,prison supernatural compassion justice,https://image.tmdb.org/t/p/w500/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg
+43,The Godfather,1972,Crime|Drama,mafia family power loyalty crime,https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg
+44,Pulp Fiction,1994,Crime|Drama,interconnected stories crime dialogue nonlinear,https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg
+45,Knives Out,2019,Comedy|Crime|Drama,murder mystery detective family secrets,https://image.tmdb.org/t/p/w500/pThyQovXQrw2m0s9x82twj48Jq4.jpg
+46,The Grand Budapest Hotel,2014,Adventure|Comedy|Crime,hotel concierge friendship caper europe,https://image.tmdb.org/t/p/w500/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg
+47,La La Land,2016,Comedy|Drama|Music,musicians jazz romance ambition los angeles,https://image.tmdb.org/t/p/w500/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg
+48,Whiplash,2014,Drama|Music,jazz drummer mentor obsession ambition,https://image.tmdb.org/t/p/w500/7fn624j5lj3xTme2SgiLCeuedmO.jpg
+49,The Social Network,2010,Drama,technology startup friendship ambition entrepreneurship,https://image.tmdb.org/t/p/w500/n0ybibhJtQ5icDqTp8eRytcIHJx.jpg
+50,The Imitation Game,2014,Biography|Drama|Thriller,codebreaking mathematics war history,https://image.tmdb.org/t/p/w500/zSqJ1qFq8NXFfi7JeIYMlzyR0dx.jpg
+51,A Beautiful Mind,2001,Biography|Drama,mathematics genius science mental struggle,https://image.tmdb.org/t/p/w500/zwzWCmH72OSC9NA0ipoqw5Zjya8.jpg
+52,Get Out,2017,Horror|Mystery|Thriller,psychological horror social tension mystery,https://image.tmdb.org/t/p/w500/mE24wUCfjK8AoBBjaMjho7Rczr7.jpg
+53,A Quiet Place,2018,Drama|Horror|Sci-Fi,creatures silence family survival,https://image.tmdb.org/t/p/w500/nAU74GmpUk7t5iklEp3bufwDq4n.jpg
+54,The Conjuring,2013,Horror|Mystery|Thriller,haunting paranormal investigators family,https://image.tmdb.org/t/p/w500/wVYREutTvI2tmxr6ujrHT704wGF.jpg
+55,Hereditary,2018,Drama|Horror|Mystery,family grief occult secrets psychological,https://image.tmdb.org/t/p/w500/p2fRZzxla6NoRbIHYSKO6i5hq8K.jpg
+56,The Sixth Sense,1999,Drama|Mystery|Thriller,child psychologist ghosts twist suspense,https://image.tmdb.org/t/p/w500/4AfSDjjCy6T5LA1TMz0Lh2HlpRh.jpg
+57,Parasite,2019,Drama|Thriller,class conflict family deception suspense,https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg
+58,The Truman Show,1998,Comedy|Drama|Sci-Fi,reality television surveillance identity freedom,https://image.tmdb.org/t/p/w500/vuza0WqY239yBXOadKlGwJsZJFE.jpg
+59,Eternal Sunshine of the Spotless Mind,2004,Drama|Romance|Sci-Fi,memory relationship love science,https://image.tmdb.org/t/p/w500/5MwkWH9tYHv3mV9OdYTMR5qreIz.jpg
+60,The Notebook,2004,Drama|Romance,love memory relationship years romance,https://image.tmdb.org/t/p/w500/rNzQyW4f8B8cQeg7Dgj3n6eT5k9.jpg
+61,Pride and Prejudice,2005,Drama|Romance,period romance family class england,https://image.tmdb.org/t/p/w500/sGjIvtVvTlWnia2zfJfHz81pZ9Q.jpg
+62,Titanic,1997,Drama|Romance,ship disaster love history survival,https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg
+63,The Martian,2015,Adventure|Drama|Sci-Fi,mars astronaut science survival humor,https://image.tmdb.org/t/p/w500/5BHuvQ6p9kfc091Z8RiFNhCwL4b.jpg
+64,The Prestige,2006,Drama|Mystery|Sci-Fi,magicians rivalry illusion obsession science,https://image.tmdb.org/t/p/w500/Ag2B2KHKQPukjH7WutmgnnSNurZ.jpg
+65,Barbie,2023,Comedy|Fantasy,dolls identity satire pink world self discovery,https://image.tmdb.org/t/p/w500/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg
+66,Oppenheimer,2023,Biography|Drama|Thriller,physicist atomic bomb science war moral dilemma history,https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJIt8st5dglvd.jpg
+67,Spider-Man: Across the Spider-Verse,2023,Animation|Action|Adventure,spider hero multiverse identity friendship dimensions,https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg
+68,Spider-Man: No Way Home,2021,Action|Adventure|Sci-Fi,superhero multiverse identity responsibility villains,https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg
+69,Avengers: Endgame,2019,Action|Adventure|Sci-Fi,superhero team time travel sacrifice universe final battle,https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg
+70,Avengers: Infinity War,2018,Action|Adventure|Sci-Fi,superhero team cosmic threat infinity stones sacrifice,https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg
+71,Black Panther,2018,Action|Adventure|Sci-Fi,wakanda king technology legacy hero vibranium,https://image.tmdb.org/t/p/w500/uxzzxijgPIY7slzFvMotPv8wjKA.jpg
+72,Thor: Ragnarok,2017,Action|Adventure|Comedy,norse mythology superhero cosmic humor asgard,https://image.tmdb.org/t/p/w500/rzRwTcFvttcN1ZpX2xv4j3tSdJu.jpg
+73,Captain America: Civil War,2016,Action|Adventure|Sci-Fi,superhero conflict team loyalty politics government,https://image.tmdb.org/t/p/w500/rAGiXaUfPzY7CDEyNKUofk3Kw2e.jpg
+74,Ant-Man,2015,Action|Adventure|Comedy,superhero shrinking heist quantum science family,https://image.tmdb.org/t/p/w500/rQRnQfUl3kfp78nCWq8Ks04vnq1.jpg
+75,Soul,2020,Animation|Adventure|Comedy,music jazz purpose afterlife passion identity life,https://image.tmdb.org/t/p/w500/hm58Jw4Lw8OIeECIq5qyPYhAeRJ.jpg
+76,Turning Red,2022,Animation|Comedy|Family,adolescence friendship family transformation emotions,https://image.tmdb.org/t/p/w500/qsdjk9oAKSQMWs0Vt5Pyfh6O4GZ.jpg
+77,Encanto,2021,Animation|Adventure|Comedy,colombia magic family gifts identity music,https://image.tmdb.org/t/p/w500/4j0PNHkMr5ax3IA8tjtxcmPU3QT.jpg
+78,Puss in Boots: The Last Wish,2022,Animation|Action|Adventure,fairy tale cat adventure fear courage wish fantasy,https://image.tmdb.org/t/p/w500/kuf6dutpsT0vSVehic3EZIqkOBt.jpg
+79,Big Hero 6,2014,Animation|Action|Adventure,robot healthcare friendship science superhero technology,https://image.tmdb.org/t/p/w500/2mxS4wUimwlLmI1xp6QW6NSU361.jpg
+80,Toy Story 3,2010,Animation|Adventure|Comedy,toys friendship childhood farewell daycare loyalty,https://image.tmdb.org/t/p/w500/AbbXspMOwdvwWZgVN0nabZq03Ec.jpg
+81,Toy Story 4,2019,Animation|Adventure|Comedy,toys friendship identity road trip purpose loyalty,https://image.tmdb.org/t/p/w500/w9kR8qbmQ01HwnvK4alvnQ2ca0L.jpg
+82,The Batman,2022,Action|Crime|Drama,detective gotham corruption mystery vigilante justice,https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg
+83,Joker,2019,Crime|Drama|Thriller,psychological origin society isolation identity crime,https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg
+84,Dune: Part Two,2024,Adventure|Drama|Sci-Fi,desert prophecy war destiny politics fremen survival,https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg
+85,The Pursuit of Happyness,2006,Biography|Drama,father son poverty perseverance hope career determination,https://image.tmdb.org/t/p/w500/lBYOKAMcxIvuk9s9hMuecB9dPBV.jpg
+86,Good Will Hunting,1997,Drama|Romance,genius mathematics therapy friendship trauma potential,https://image.tmdb.org/t/p/w500/bABCBKYBK7A5G1x0FzoeoNfuj2.jpg
+87,Dunkirk,2017,Action|Drama|Thriller,war evacuation survival soldiers beach history,https://image.tmdb.org/t/p/w500/b4Oe15CGLL61Ped0RAS9JpqdmCt.jpg
+88,Shutter Island,2010,Drama|Mystery|Thriller,island detective asylum memory investigation psychological suspense,https://image.tmdb.org/t/p/w500/4GDy0PHYX3VRXUtwK5ysFbg3kEx.jpg
+89,The Avengers,2012,Action|Adventure|Sci-Fi,superhero team alien invasion earth teamwork shield,https://image.tmdb.org/t/p/w500/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg
+90,Guardians of the Galaxy Vol. 2,2017,Action|Adventure|Comedy,space team family cosmic humor aliens friendship,https://image.tmdb.org/t/p/w500/y4MBh0EjBlMuOzv9axM4qJlmhzz.jpg
+91,Shang-Chi and the Legend of the Ten Rings,2021,Action|Adventure|Fantasy,martial arts rings legacy family mythology hero,https://image.tmdb.org/t/p/w500/1BIoJGKbXjdFDAqUEiA2VHqkK1Z.jpg
+92,Captain America: The Winter Soldier,2014,Action|Adventure|Sci-Fi,spy conspiracy espionage government trust superhero,https://image.tmdb.org/t/p/w500/tVFRpFw3xTedgPGqxW0AOI8Qhh0.jpg
+93,Guardians of the Galaxy Vol. 3,2023,Action|Adventure|Comedy,space team friendship origin family rocket adventure,https://image.tmdb.org/t/p/w500/r2J02Z2OpNTctfOSN1Ydgii51I3.jpg
+94,Incredibles 2,2018,Animation|Action|Adventure,superhero family identity teamwork adventure technology,https://image.tmdb.org/t/p/w500/9lFKBtaVIhP7E2Pk0IY1CwTKTMZ.jpg
+95,Elemental,2023,Animation|Adventure|Comedy,elements fire water city romance identity differences,https://image.tmdb.org/t/p/w500/4Y1WNkd88JXmGfhtWR7dmDAo1T2.jpg
+96,The Super Mario Bros. Movie,2023,Animation|Adventure|Comedy,plumber kingdom fantasy video game adventure friendship,https://image.tmdb.org/t/p/w500/qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg
+97,The Bad Guys,2022,Animation|Action|Comedy,animal thieves heist redemption friendship crime humor,https://image.tmdb.org/t/p/w500/7qop80YfuO0BwJa1uXk1DXUUEwv.jpg
+98,How to Train Your Dragon 2,2014,Animation|Adventure|Fantasy,dragons vikings family courage flying adventure,https://image.tmdb.org/t/p/w500/d13Uj86LdbDLrfDoHR5aDOFYyJC.jpg
+99,Avengers: Age of Ultron,2015,Action|Adventure|Sci-Fi,artificial intelligence robot threat superhero team technology,https://image.tmdb.org/t/p/w500/4ssDuvEDkSArWEdyBl2X5EHvYKU.jpg
+100,Captain America: The First Avenger,2011,Action|Adventure|Sci-Fi,soldier world war serum hero origin sacrifice,https://image.tmdb.org/t/p/w500/vSNxAJTlD0r02V9sPYpOjqDZXUK.jpg
