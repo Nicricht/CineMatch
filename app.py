@@ -109,6 +109,7 @@ st.divider()
 st.subheader("Tu punto de partida")
 reference_col, metric_one, metric_two, metric_three = st.columns([2, 1, 1, 1])
 with reference_col:
+    st.image(reference["poster_url"], width=220)
     st.markdown(f"### {reference['title']}")
     st.caption(f"{int(reference['year'])} · {reference['genres'].replace('|', ' · ')}")
 with metric_one:
@@ -123,13 +124,26 @@ if recommendations.empty:
     st.info("No encontramos coincidencias con estos filtros. Prueba ampliar el rango de años o reducir la similitud mínima.")
 else:
     cards = st.columns(3)
+
     for index, movie in enumerate(recommendations.head(6).itertuples()):
         with cards[index % 3]:
             with st.container(border=True):
+                st.image(
+                    movie.poster_url,
+                    use_container_width=True
+                )
+
                 st.markdown(f"### {movie.title}")
-                st.caption(f"{movie.year} · {movie.genres.replace('|', ' · ')}")
+
+                st.caption(
+                    f"{movie.year} · {movie.genres.replace('|', ' · ')}"
+                )
+
                 st.progress(min(float(movie.similarity), 1.0))
-                st.markdown(f"**Coincidencia: {movie.similarity_pct:.1f}%**")
+
+                st.markdown(
+                    f"**Coincidencia: {movie.similarity_pct:.1f}%**"
+                )
 
     chart_data = recommendations.sort_values("similarity_pct", ascending=True)
     figure = px.bar(
