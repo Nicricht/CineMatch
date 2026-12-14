@@ -6,7 +6,7 @@ Una persona recuerda una película que disfrutó, pero no sabe qué otra pelícu
 
 ## Preparación de datos
 
-La carga y limpieza se realizan con Pandas en `src/data.py`. Se validan las columnas, se convierten los campos numéricos, se normalizan textos, se descartan filas incompletas y se eliminan duplicados. Luego se construye una columna de contenido combinando géneros y palabras clave.
+El catálogo de 100 películas reales es de elaboración propia, con apoyo de IA y revisión; contiene seis campos, incluido el enlace de póster de TMDb, que no se usa en la similitud. La carga y limpieza se realizan con Pandas en `src/data.py`. Se validan las columnas, se convierten los campos numéricos, se normalizan textos, se descartan filas incompletas y se eliminan duplicados. Luego se construye una columna de contenido combinando géneros y palabras clave.
 
 ## Recomendador basado en contenido
 
@@ -20,7 +20,7 @@ La técnica es un recomendador basado en contenido con representación TF-IDF y 
 
 ## Uso de IA generativa
 
-La IA generativa se utilizó como apoyo de Vibe Coding para proponer estructura, código, pruebas y documentación. La persona desarrolladora revisa y ejecuta el código, corrige errores y contrasta los resultados con las pruebas. Los prompts completos se encuentran en [PROMPTS.md](PROMPTS.md).
+La IA generativa se utilizó como apoyo de Vibe Coding para proponer estructura, código, pruebas y documentación. La persona desarrolladora ejecutó y revisó la interfaz, detectó defectos y solicitó correcciones con apoyo de IA; se verificó CI en el commit de código d9fcdbc. Los detalles y los límites de esa verificación se documentan en PROMPTS.md y QA_REPORT.md. Los prompts completos se encuentran en [PROMPTS.md](PROMPTS.md).
 
 ## Alcance y limitaciones
 

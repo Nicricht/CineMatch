@@ -2,11 +2,13 @@
 
 ## Archivo
 
-`raw/movies.csv` contiene 64 registros y cinco campos: identificador, título, año de estreno, géneros y palabras clave.
+`raw/movies.csv` contiene 100 registros (1972–2024) y seis campos: identificador, título, año de estreno, géneros, palabras clave y URL del póster.
 
 ## Procedencia
 
-Es un conjunto de elaboración propia para fines académicos. Los títulos y años corresponden a películas existentes; los atributos de géneros y palabras clave fueron organizados manualmente para construir una demostración reproducible del recomendador. No se presenta como un dataset oficial, no contiene puntuaciones de usuarios y no representa un catálogo exhaustivo.
+Es un conjunto de elaboración propia para fines académicos. Los títulos y años corresponden a películas existentes; los atributos de géneros y palabras clave fueron preparados con apoyo de IA y revisión para construir una demostración reproducible del recomendador. No se presenta como un dataset oficial, no contiene puntuaciones de usuarios y no representa un catálogo exhaustivo.
+
+Los pósteres se enlazan desde [The Movie Database (TMDb)](https://www.themoviedb.org/). No se usa su API en ejecución; las imágenes externas requieren Internet y no se ha comprobado individualmente la disponibilidad de todas las URL. CinemaMatch no está respaldado ni certificado por TMDb.
 
 ## Preparación con Pandas
 

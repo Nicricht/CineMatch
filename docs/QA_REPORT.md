@@ -1,29 +1,20 @@
 # Informe de verificación
 
-**Resultado de integración continua: 8 pruebas aprobadas.**
+**GitHub Actions: ejecución exitosa para la versión de código d9fcdbc7475aba6d53cbf420b167ef3dfdf9b2ae.**
 
-- Repositorio: `Nicricht/CineMatch`
-- Rama: `feature/cinematch-mvp`
-- Commit de código verificado: `3eab3822db7b546fa8519d1d7050f270dd74bee9`
-- GitHub Actions: compilación Python correcta y 8 pruebas aprobadas.
-- Instalación de dependencias: correcta en GitHub Actions.
+- Rama: `feature/cinematch-mvp`.
+- [Ejecución de CI](https://github.com/Nicricht/CineMatch/actions/runs/49381859825).
+- El workflow instala dependencias, compila módulos y ejecuta pytest. Se comprobó la conclusión success; no se inspeccionó el registro detallado de esta ejecución para certificar el número exacto de pruebas.
+- Se identificaron ocho funciones de prueba en los tres archivos de tests: cuatro de datos, tres del recomendador y una de inicio de Streamlit.
 
-## Casos cubiertos
+## Alcance
+Validación del catálogo, IDs y títulos únicos, limpieza, columnas obligatorias, exclusión de referencia, orden y límite, filtros de año/género, título desconocido e inicio con controles. La prueba de interfaz comprueba el estado inicial y no cubre por sí sola los recorridos completos de selección.
 
-1. Catálogo con al menos 30 registros.
-2. Identificadores y títulos únicos.
-3. Limpieza de registros incompletos y duplicados.
-4. Validación de columnas obligatorias.
-5. Exclusión de la película de referencia.
-6. Orden descendente por similitud.
-7. Filtros de año y género.
-8. Inicio de Streamlit y presencia de controles interactivos.
+## Validación final en navegador
+- Seleccionar Toy Story y Animation; variar años, umbral y cantidad.
+- Seleccionar Interstellar y Sci-Fi; comprobar que cambien tarjetas y gráfico.
+- Borrar géneros y película de referencia; comprobar que no haya errores.
+- Revisar cabecera, contraste y pósteres visibles. No se verificó cada URL del catálogo.
+- Adjuntar tres capturas reales o enlace de publicación y grabar el video.
 
-## Pendiente antes de declarar la entrega completa
-
-- Ejecutar y revisar visualmente la aplicación en navegador.
-- Cambiar los controles y confirmar visualmente que tarjetas, gráfico y tabla se actualizan.
-- Publicar en Streamlit Community Cloud o adjuntar tres capturas reales de uso, según la pauta.
-- Practicar la presentación de cinco minutos.
-
-Las pruebas automatizadas aprobadas no sustituyen la validación visual ni la evidencia de publicación/capturas que exige la pauta.
+Comandos: `python -m pytest -q` y `python -m compileall -q app.py src tests`.

@@ -5,9 +5,9 @@
 3. Selecciona el repositorio `Nicricht/CineMatch`.
 4. Selecciona la rama `feature/cinematch-mvp` y el archivo principal `app.py`.
 5. Pulsa Deploy y espera la instalación de las dependencias de `requirements.txt`.
-6. Abre la URL generada y comprueba los controles, las tarjetas, el gráfico y la tabla.
+6. Abre la URL generada y comprueba los controles, las tarjetas y el gráfico.
 
-La app no necesita claves API ni secretos.
+La app no necesita claves API ni secretos. Los pósteres externos requieren conexión a Internet. Antes de una publicación pública, comprobar la atribución y condiciones aplicables de TMDb y los derechos de las imágenes.
 
 ## Evidencia de funcionamiento
 

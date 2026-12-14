@@ -1,29 +1,18 @@
-# Ficha del proyecto: CinemaMatch
+# CinemaMatch | Ficha del proyecto
+**C&P 3 · Proyecto final · 14 de diciembre de 2026**
 
-**Problema y persona usuaria**
+**Problema y usuario.** Una persona que quiere ver una película y recuerda un título que le gustó puede descubrir alternativas similares sin recorrer listas extensas.
 
-Elegir una película puede tomar tiempo cuando una persona no sabe qué ver. CinemaMatch está dirigido a quienes recuerdan una película que les gustó y quieren descubrir alternativas con géneros y temas similares.
+**Datos y solución.** Catálogo propio, preparado con apoyo de IA, de 100 películas reales (1972–2024), con ID, título, año, géneros, palabras clave y URL de póster de TMDb. No es un catálogo oficial ni contiene valoraciones de usuarios. Pandas valida columnas, convierte tipos, descarta incompletos y duplicados, normaliza texto y combina géneros y palabras clave. TF-IDF y similitud coseno ordenan las recomendaciones. Streamlit ofrece cinco controles, tarjetas y gráfico dinámico.
 
-**Solución**
+**IA generativa (Vibe Coding).** Se guio a ChatGPT mediante instrucciones sobre código, datos, diseño y restricciones. Durante la revisión en navegador se detectaron problemas de contraste, un argumento incompatible de Streamlit, una tabla redundante y selectores que debían quedar vacíos. Se solicitaron y aplicaron correcciones, se revisó el catálogo y se ejecutó CI. No hay un modelo generativo conectado a la app.
 
-Aplicación web interactiva que recibe una película de referencia y devuelve recomendaciones ordenadas por similitud de contenido. Permite filtrar por género, año, similitud mínima y cantidad de resultados.
+**Prompts registrados.** Los tres textos siguientes se reproducen sin cambios desde el registro previo del repositorio. Su envío original no se pudo contrastar de forma independiente; el anexo incluye además instrucciones reales de la conversación de desarrollo.
 
-**Datos utilizados**
+1. Actúa como especialista en Python y análisis de datos. Construye una función con Pandas que cargue un CSV de películas con identificador, título, año, géneros y palabras clave. Valida las columnas, convierte los campos numéricos, elimina filas incompletas y duplicados, normaliza los textos y crea una columna de contenido combinando géneros y palabras clave. Usa funciones pequeñas, maneja errores de forma explícita y entrega código fácil de probar. No inventes datos ni afirmes que una limpieza se ejecutó si no se ha comprobado.
+2. Actúa como ingeniero de Machine Learning especializado en sistemas de recomendación. Implementa un recomendador de películas basado en contenido usando TfidfVectorizer y similitud coseno de scikit-learn. Debe recibir un título de referencia, excluirlo de los resultados, permitir filtros por género y rango de años, aceptar un umbral mínimo de similitud y devolver resultados ordenados con un máximo configurable. No uses APIs externas, no afirmes que el sistema conoce gustos personales y explica las limitaciones del método.
+3. Actúa como desarrollador senior de Python y Streamlit y como especialista QA. Construye una interfaz en español, limpia y profesional, con selector de película, filtros de género y año, umbral de similitud y cantidad de resultados. Muestra recomendaciones en tarjetas, un gráfico y una tabla que cambien con los controles. Separa la lógica de datos y recomendaciones de la interfaz. Añade pruebas para la limpieza, exclusión de la película de referencia, orden y filtros. No muestres comentarios internos de desarrollo en la interfaz ni declares pruebas aprobadas sin ejecutarlas.
 
-Se utiliza un conjunto de elaboración propia de 64 películas reales, con título, año, géneros y palabras clave. Los atributos temáticos fueron curados manualmente para la demostración. No es un catálogo oficial ni contiene valoraciones o datos personales. La limpieza se realiza con Pandas: validación de columnas, conversión de tipos, eliminación de filas incompletas y duplicados, normalización de texto y creación de atributos de contenido.
+**Verificación y aprendizajes.** CI aprobó la versión de código `d9fcdbc`; las pruebas cubren limpieza, exclusión de referencia, orden, filtros e inicio. La revisión visual final y las tres capturas están pendientes de adjuntar. No se requieren claves API ni se recopilan datos personales. Aprendimos a integrar Pandas, representación de texto y visualización, y a revisar las propuestas de IA. La coincidencia no es una probabilidad de gusto personal.
 
-**Método**
-
-Se construye un recomendador basado en contenido. TF-IDF representa los géneros y palabras clave como vectores; la similitud coseno calcula cercanía entre películas. Los filtros de la interfaz permiten ajustar los resultados.
-
-**Uso de IA generativa**
-
-Se aplicó Vibe Coding para apoyar el diseño de módulos, la implementación del procesamiento de datos, el recomendador, la interfaz, las pruebas y la documentación. Los tres prompts utilizados se copian literalmente en `docs/PROMPTS.md`. El código se revisó y se añadieron pruebas para verificar limpieza, filtros y orden de recomendaciones.
-
-**Qué se verificó**
-
-Se comprueba que el catálogo tenga al menos 30 registros, que no existan identificadores ni títulos duplicados, que las recomendaciones excluyan la película de referencia, estén ordenadas por similitud y respeten los filtros de año y género. La interfaz debe probarse en navegador antes de la entrega final.
-
-**Qué aprendimos**
-
-Pandas permite transformar datos antes de visualizarlos; TF-IDF y similitud coseno permiten construir una recomendación basada en atributos; Streamlit facilita crear controles y visualizaciones sin separar frontend y backend. También aprendimos que una recomendación basada en metadatos no equivale a conocer los gustos de una persona y que la IA generativa requiere revisión humana.
+**Código y anexo:** [Repositorio](https://github.com/Nicricht/CineMatch/tree/feature/cinematch-mvp) · [Prompts y revisión](PROMPTS.md).

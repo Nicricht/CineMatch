@@ -1,6 +1,6 @@
 # Prompts utilizados durante el desarrollo
 
-Los siguientes prompts guiaron tareas concretas del proyecto. Se conservan completos para transparentar el uso de IA generativa y facilitar su explicación.
+Los tres textos siguientes se reproducen sin cambios desde el registro previo del repositorio. Su envío original no se pudo contrastar de forma independiente; el anexo incluye además instrucciones reales de la conversación de desarrollo.
 
 ## Prompt 1: preparación y limpieza de datos
 
@@ -14,6 +14,28 @@ Los siguientes prompts guiaron tareas concretas del proyecto. Se conservan compl
 
 > Actúa como desarrollador senior de Python y Streamlit y como especialista QA. Construye una interfaz en español, limpia y profesional, con selector de película, filtros de género y año, umbral de similitud y cantidad de resultados. Muestra recomendaciones en tarjetas, un gráfico y una tabla que cambien con los controles. Separa la lógica de datos y recomendaciones de la interfaz. Añade pruebas para la limpieza, exclusión de la película de referencia, orden y filtros. No muestres comentarios internos de desarrollo en la interfaz ni declares pruebas aprobadas sin ejecutarlas.
 
-## Verificación humana
+## Instrucciones reales adicionales (transcripción literal)
 
-La IA generativa puede proponer código, pero no garantiza que sea correcto. Se revisaron las columnas del dataset, se definieron las reglas de limpieza, se comprobaron los filtros y se prepararon pruebas automatizadas. La interfaz debe validarse manualmente en navegador y los resultados deben interpretarse como similitud de metadatos.
+Estas tres solicitudes se copiaron de mensajes del usuario durante la revisión de CinemaMatch, sin corregir su redacción. Se incluyen para distinguir evidencia directa de los tres textos previamente registrados.
+
+### A. Contraste y catálogo
+
+> No se ve la palabra en los recuadros, por tanto las palabras deben ser de color negro, por otro lado hay muy pocas peliculas, y en el video para el profe que quiero mostrar por lo menos 2 pciones
+
+Resultado: contraste del selector y ampliación del catálogo de 64 a 100 títulos; se propusieron dos escenarios de demostración.
+
+### B. Simplificación de la experiencia
+
+> No entiedno la finalidad de detalle de resultados=== la tabla se ve fea, como si lo hubiera pegado en algún lugar
+
+Resultado: se retiró la tabla redundante y se amplió el gráfico dinámico, que sigue cumpliendo el requisito de visualización.
+
+### C. Selectores opcionales
+
+> Me obliga a elegir opciones aún, el boton que colocaste esta feo, solo haz que cuando borre no haya nada
+
+Resultado: se retiró el botón adicional, se permitió el estado vacío de ambos selectores y se evitó calcular resultados sin película de referencia.
+
+## Revisión humana y correcciones
+
+La persona desarrolladora ejecutó la aplicación, detectó defectos mediante capturas, solicitó correcciones y comprobó resultados durante el desarrollo. Entre las correcciones realizadas están el contraste, la eliminación del argumento no admitido `theme` de `st.dataframe`, la ampliación del catálogo, la simplificación del gráfico y el estado vacío de los filtros. Se corrigió una entrada duplicada durante la ampliación del catálogo. Las modificaciones de código se realizaron con apoyo de IA; no se atribuye a la persona una edición manual de líneas que no esté acreditada. Los cambios manuales iniciales de integración de pósteres se realizaron en `app.py`, `src/data.py` y el recurso de imagen predeterminada; la columna del CSV se completó después con apoyo de IA. La verificación automatizada del commit de código `d9fcdbc` fue exitosa. Falta la revisión visual final en navegador y las evidencias de entrega.

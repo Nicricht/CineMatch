@@ -1,20 +1,16 @@
 # Trazabilidad de la rúbrica
 
-La pauta define diez criterios con igual ponderación. Esta matriz conecta cada criterio con evidencia concreta del proyecto.
+| Criterio | Evidencia y estado |
+|---|---|
+| Problema y persona usuaria | Ficha: persona que quiere descubrir películas similares a una conocida. |
+| Datos y limpieza con Pandas | CSV de 100 registros, fuente declarada en data/README.md, conversiones de tipos, normalización y eliminación de incompletos y duplicados. |
+| Funcionamiento | CI del código d9fcdbc exitoso; capturas de la app durante desarrollo. Pendiente comprobar y adjuntar tres capturas finales o enlace publicado. |
+| Interactividad | Selector de referencia, multiselect de géneros y tres sliders (año, similitud mínima, cantidad). Demostrar cambios en navegador. |
+| Visualización | Gráfico dinámico Plotly con título de sección y eje de coincidencia. Tarjetas con pósteres, año, géneros y porcentaje. La tabla se eliminó por redundante; la pauta pide gráfico o tabla. |
+| Uso de IA generativa | Vibe Coding, ficha y anexo con instrucciones, revisión humana y correcciones. No se requiere modelo generativo dentro de la app. |
+| Prompts documentados | Tres textos conservados literalmente desde el registro previo en la ficha y tres solicitudes reales adicionales en el anexo. Confirmar la procedencia original de los tres primeros antes de entregar. |
+| Calidad del código | Módulos separados, comentarios de interfaz, pruebas y CI. Los módulos de datos y recomendación pueden reforzarse con comentarios breves. |
+| Uso responsable | Fuente y límites declarados, sin claves requeridas ni datos personales de usuarios; verificación documentada. Verificar créditos/condiciones de uso de imágenes antes de publicación pública. |
+| Presentación | Guion de dos escenarios de aproximadamente cinco minutos; pendiente grabar y adjuntar video si no se presentó en vivo. |
 
-| Criterio | Evidencia | Estado comprobado |
-|---|---|---|
-| Problema y persona usuaria | Ficha del proyecto | Documentado: problema acotado y usuario identificable. |
-| Datos y limpieza con Pandas | `data/raw/movies.csv`, `src/data.py` | 64 registros; limpieza y transformación implementadas. |
-| Funcionamiento | `app.py`, prueba Streamlit AppTest | La prueba automatizada confirma inicio sin excepciones. Falta revisión visual manual y enlace publicado o tres capturas. |
-| Interactividad | Controles de `app.py` | Selector, multiselect y tres sliders implementados; AppTest confirma presencia. |
-| Visualización | Gráfico Plotly y tabla Streamlit | Ambas salidas se construyen a partir del conjunto filtrado; falta comprobación visual en navegador. |
-| Uso de IA generativa | `docs/METHODOLOGY.md` | Documentado: Vibe Coding como apoyo, con revisión humana. |
-| Prompts documentados | `docs/PROMPTS.md` | Tres prompts completos documentados. |
-| Calidad del código | Módulos `src/`, `tests/`, CI | Compilación correcta y 8 pruebas aprobadas en GitHub Actions. |
-| Uso responsable | Ficha, metodología y datos | Se declara procedencia, limitaciones y ausencia de datos personales reales. |
-| Presentación | `docs/PRESENTATION.md` | Guion ajustado a cinco minutos y presentación editable preparada. |
-
-## Cierre de la entrega
-
-El código y los documentos están incorporados en la rama `feature/cinematch-mvp`. Para cerrar el criterio de funcionamiento, aún se debe ejecutar y revisar visualmente la app en navegador. La pauta acepta una app publicada o, si no se publica, tres capturas reales que muestren su uso.
+La pauta asigna igual peso a los diez criterios. No se garantiza una calificación. Entrega: código, app publicada o tres capturas, ficha de una página con tres prompts y video de 3–5 minutos si no se presentó en vivo.

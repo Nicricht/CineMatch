@@ -1,58 +1,30 @@
-# Presentación CinemaMatch: cinco minutos
+# CinemaMatch | Guion de video de 5 minutos
 
-**Duración total: 5:00 minutos.** La demostración ocupa dos minutos.
+No se requiere PowerPoint. Grabar la aplicación real y explicar la ficha. Duración permitida: 3–5 minutos. Objetivo: 4:40–4:55.
 
-## Diapositiva 1. CinemaMatch · 0:15
-**En pantalla:** CinemaMatch · Recomendador de películas basado en contenido.
+## 00:00–01:00 · Problema y datos
+**Mostrar:** inicio, catálogo de 100 títulos y brevemente `data/raw/movies.csv` y `src/data.py` (por ejemplo, conversión de tipos y eliminación de duplicados).
 
-**Guion:**  
-“Hola. Presento CinemaMatch, una aplicación que ayuda a descubrir películas a partir de otra que la persona ya conoce. La propuesta es reducir el tiempo de búsqueda y permitir ajustar las recomendaciones.”
+“CinemaMatch ayuda a personas que no saben qué película ver, pero recuerdan otra que les gustó. Utilicé un catálogo propio de 100 películas reales, preparado con apoyo de IA y revisión. Contiene título, año, géneros, palabras clave y enlaces de pósteres de TMDb. Con Pandas validé columnas, convertí años e identificadores, eliminé registros incompletos y duplicados, y combiné géneros y palabras clave.”
 
-## Diapositiva 2. Problema y persona usuaria · 0:30
-**En pantalla:** Elegir qué ver puede tomar tiempo. Usuario: persona que conoce una película y busca alternativas.
+## 01:00–01:35 · Método
+**Mostrar:** `src/recommender.py`, líneas con `fit_transform` y `cosine_similarity`.
 
-**Guion:**  
-“Muchas veces sabemos qué tipo de película queremos, pero no tenemos un título nuevo en mente. CinemaMatch está pensado para quien recuerda una película que disfrutó y quiere encontrar opciones similares sin recorrer listas extensas.”
+“TF-IDF convierte el contenido de las películas en vectores y pondera los términos. La similitud coseno mide qué tan similares son esos vectores. Luego se excluye el título de referencia, se aplican los filtros y se ordenan las recomendaciones. No se entrena un modelo predictivo ni se conecta GPT a la aplicación.”
 
-## Diapositiva 3. Datos y preparación · 0:35
-**En pantalla:** 64 películas · título · año · géneros · palabras clave · Pandas.
+## 01:35–02:45 · Demo 1
+**Mostrar:** Toy Story, género Animation, cambiar años a 2000–2024, nivel mínimo 0.05 y cantidad de 6 a 3; recorrer tarjetas y gráfico.
 
-**Guion:**  
-“Usamos un conjunto de elaboración propia con 64 películas reales. Incluye título, año, géneros y palabras clave curadas para la demostración. Con Pandas validamos columnas, convertimos años, normalizamos textos y eliminamos registros incompletos y duplicados. No es un catálogo oficial ni contiene valoraciones de usuarios.”
+“Al elegir Toy Story aparecen películas con características parecidas. Puedo filtrar por animación, año y nivel mínimo de parecido, y elegir cuántos resultados quiero. Las tarjetas y el gráfico se actualizan con los controles. La coincidencia mide semejanza de contenido, no la probabilidad de que me guste.”
 
-## Diapositiva 4. Cómo recomienda · 0:45
-**En pantalla:** Géneros + palabras clave → TF-IDF → similitud coseno → ranking.
+## 02:45–04:00 · Demo 2
+**Mostrar:** retirar Animation, cambiar a Interstellar, elegir Sci-Fi, años 1990–2024, nivel mínimo 0.05, cantidad 6. Recorrer tarjetas y gráfico. Borrar el género para demostrar que es opcional.
 
-**Guion:**  
-“Cada película se representa mediante sus géneros y palabras clave. TF-IDF transforma esos términos en vectores y la similitud coseno mide qué tan cercanos son. Luego excluimos la película de referencia, aplicamos los filtros y ordenamos las alternativas. Es recomendación basada en contenido, no filtrado colaborativo ni una predicción de gustos personales.”
+“Si cambio a Interstellar y selecciono ciencia ficción, el sistema compara otros temas y obtengo recomendaciones diferentes. El filtro de género es opcional. El gráfico permite comparar fácilmente el parecido de las películas y comprobar el efecto de los cambios.”
 
-## Diapositiva 5. Demostración · 2:00
-**En pantalla:** Selector, filtros, tarjetas, gráfico y tabla.
+## 04:00–04:55 · IA, verificación y aprendizaje
+**Mostrar:** ficha, tres prompts registrados y anexo; mostrar salida de `python -m pytest -q` solo si fue ejecutada correctamente.
 
-**Guion:**  
-“Voy a seleccionar Toy Story como referencia. Primero vemos los resultados iniciales. Ahora filtro por animación y ajusto el rango de años. Después subo la similitud mínima para exigir más coincidencia y cambio la cantidad de resultados.  
-Como vemos, las recomendaciones se actualizan. También cambia el gráfico, que ordena las películas por coincidencia, y la tabla muestra el detalle de año y géneros.  
-El porcentaje representa similitud entre los metadatos disponibles. No es una nota de calidad ni una probabilidad de que a una persona le guste la película.”
+“Utilicé IA generativa mediante Vibe Coding para apoyar la programación y el diseño, con instrucciones de objetivo, contexto y restricciones. Revisé la aplicación en navegador y detecté defectos como texto ilegible, una tabla redundante y filtros que no podían dejarse vacíos. Con apoyo de IA se corrigieron esos problemas. Las pruebas verifican limpieza, filtros, exclusión del título elegido e inicio. Aprendí a integrar Pandas, TF-IDF, similitud coseno y Streamlit, y a distinguir similitud de una predicción de gustos personales. Muchas gracias.”
 
-## Diapositiva 6. IA generativa y verificación · 0:30
-**En pantalla:** Vibe Coding · tres prompts documentados · revisión humana · 8 pruebas aprobadas en CI.
-
-**Guion:**  
-“Usamos IA generativa como apoyo de Vibe Coding para proponer estructura, código y pruebas. Documentamos tres prompts y revisamos la lógica. GitHub Actions ejecutó ocho pruebas automatizadas con resultado aprobado. La IA no genera las recomendaciones: estas se calculan con TF-IDF y similitud coseno.”
-
-## Diapositiva 7. Aprendizajes y cierre · 0:25
-**En pantalla:** Datos limpios · recomendación explicable · límites conocidos.
-
-**Guion:**  
-“Aprendimos a integrar Pandas, un método de recomendación explicable y una aplicación interactiva. También reconocemos sus límites: el resultado depende de las etiquetas y no incorpora preferencias reales de usuarios. Gracias.”
-
-## Orden de la demostración
-
-1. Seleccionar Toy Story.
-2. Mostrar los resultados iniciales.
-3. Elegir un género.
-4. Cambiar el rango de años.
-5. Subir la similitud mínima.
-6. Señalar cómo cambian las tarjetas, el gráfico y la tabla.
-
-**Consejo de tiempo:** no leer la diapositiva. Explicar el flujo mientras se manipulan los controles. Si la demo se extiende, acortar el cierre, no la explicación del método.
+Antes de grabar, comprobar ambos escenarios en navegador, ejecutar las pruebas y verificar que la ficha corresponde a la versión de 100 películas. No mencionar resultados de pruebas no comprobados ni inventar porcentajes.

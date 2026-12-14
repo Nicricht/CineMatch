@@ -9,7 +9,7 @@ El repositorio incluye una configuración de desarrollo para abrir el proyecto e
 1. Abre este repositorio y selecciona la rama `feature/cinematch-mvp`.
 2. Pulsa **Code → Codespaces → Create codespace on feature/cinematch-mvp**.
 3. Espera a que se instalen las dependencias.
-4. En la terminal integrada ejecuta `streamlit run app.py`.
+4. En la terminal integrada ejecuta `python -m streamlit run app.py`.
 5. Abre el puerto 8501 cuando Codespaces lo indique.
 
 ## Ejecutar localmente
@@ -20,7 +20,7 @@ En Windows PowerShell:
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements-dev.txt
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 En macOS/Linux, activa el entorno con `source .venv/bin/activate`.
@@ -31,7 +31,7 @@ En macOS/Linux, activa el entorno con `source .venv/bin/activate`.
 - Filtro por géneros y rango de años.
 - Umbral mínimo de similitud.
 - Selección de la cantidad de recomendaciones.
-- Resultados en tarjetas, gráfico y tabla dinámica.
+- Resultados en tarjetas con póster y gráfico dinámico de similitud.
 
 ## Tecnologías
 
@@ -39,7 +39,7 @@ Python, Streamlit, Pandas, scikit-learn, Plotly y Pytest.
 
 ## Datos
 
-El proyecto contiene 64 películas reales con atributos temáticos preparados para esta demostración. Es un conjunto de elaboración propia y curación manual, no un catálogo oficial ni una base de valoraciones de usuarios. Consulta [data/README.md](data/README.md).
+El proyecto contiene 100 películas reales con atributos temáticos preparados para esta demostración. Es un conjunto de elaboración propia preparado con apoyo de IA y revisión, no un catálogo oficial ni una base de valoraciones de usuarios. Los pósteres se enlazan desde TMDb y requieren conexión a Internet. Consulta [data/README.md](data/README.md).
 
 ## Método de recomendación
 
@@ -52,7 +52,7 @@ pytest -q
 python -m compileall -q app.py src tests
 ```
 
-La integración continua de GitHub Actions confirmó 8 pruebas aprobadas. Consulta [docs/QA_REPORT.md](docs/QA_REPORT.md).
+La integración continua confirmó una ejecución exitosa para el commit de código d9fcdbc; consulta el alcance y los pendientes en el informe. Consulta [docs/QA_REPORT.md](docs/QA_REPORT.md).
 
 ## Entrega académica
 
