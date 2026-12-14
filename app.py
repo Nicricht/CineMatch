@@ -69,28 +69,43 @@ st.markdown(
     [data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {
         color: var(--cm-muted) !important;
     }
+    /* Campos desplegables claros para que los títulos se lean en negro. */
     [data-testid="stSidebar"] [data-baseweb="select"] > div {
-        background: #1b1e27 !important;
-        border: 1px solid #383b46 !important;
+        background: #ffffff !important;
+        border: 1px solid #d1d5db !important;
         border-radius: 9px !important;
     }
-    [data-testid="stSidebar"] [data-baseweb="select"] *,
-    [data-testid="stSidebar"] input {
-        color: var(--cm-text) !important;
+    [data-testid="stSidebar"] [data-baseweb="select"] input,
+    [data-testid="stSidebar"] [data-baseweb="select"] > div > div,
+    [data-testid="stSidebar"] [data-baseweb="select"] > div > div > div,
+    [data-testid="stSidebar"] [data-baseweb="select"] span {
+        color: #111827 !important;
+        -webkit-text-fill-color: #111827 !important;
+    }
+    [data-testid="stSidebar"] [data-baseweb="select"] svg {
+        color: #111827 !important;
+        fill: #111827 !important;
     }
     [data-testid="stSidebar"] [data-baseweb="tag"] {
         background: rgba(201, 75, 91, .2) !important;
         border: 1px solid rgba(201, 75, 91, .45);
     }
     [data-testid="stSidebar"] [data-baseweb="tag"] * {
-        color: #fff !important;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
     }
+    /* El menú de opciones también usa fondo blanco y texto negro. */
     [role="listbox"], [role="option"] {
-        background: #1b1e27 !important;
-        color: #fff !important;
+        background: #ffffff !important;
+        color: #111827 !important;
     }
-    [role="option"]:hover {
-        background: #303440 !important;
+    [role="option"] * {
+        color: #111827 !important;
+        -webkit-text-fill-color: #111827 !important;
+    }
+    [role="option"]:hover,
+    [role="option"][aria-selected="true"] {
+        background: #e5e7eb !important;
     }
     [data-testid="stSlider"] label,
     [data-testid="stSlider"] [data-testid="stTickBarMin"],
@@ -492,7 +507,7 @@ recommendations = recommender.recommend(
 
 # Cabecera principal de la aplicación.
 st.markdown(
-    """
+    f"""
     <div class="cm-topbar">
         <div class="cm-brand">
             <div class="cm-brand-mark">▶</div>
@@ -507,7 +522,7 @@ st.markdown(
             <p>Elige un título que te guste y descubre nuevas películas que comparten sus géneros y temas. Personaliza la búsqueda a tu manera.</p>
         </div>
         <div class="cm-catalog-count">
-            <strong>64</strong>
+            <strong>{len(movies)}</strong>
             <span>TÍTULOS PARA DESCUBRIR</span>
         </div>
     </div>
