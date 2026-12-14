@@ -455,32 +455,22 @@ with st.sidebar:
     selected_title = st.selectbox(
         "Una película que te gusta",
         options=movies["title"].tolist(),
-        index=movies["title"].tolist().index("Toy Story"),
-        help="Esta película será el punto de partida para calcular las similitudes.",
+        index=None,
+        key="reference_movie",
+        placeholder="Selecciona una película",
+        help="Elige una película como punto de partida. Puedes dejar este campo vacío.",
         label_visibility="collapsed",
     )
-    genre_heading, genre_action = st.columns([3, 1])
-    with genre_heading:
-        st.markdown("#### 02 · Tus géneros")
-    with genre_action:
-        st.button(
-            "Limpiar",
-            key="clear_genre_filter",
-            help="Quitar todos los géneros seleccionados y considerar todos los géneros.",
-            use_container_width=True,
-            on_click=lambda: st.session_state.update({"genre_filter": []}),
-        )
+    st.markdown("#### 02 · Tus géneros")
     selected_genres = st.multiselect(
         "Géneros que te interesan",
         options=genres_available,
         default=[],
         key="genre_filter",
-        help="Selecciona uno o más géneros. Pulsa Limpiar para dejar este filtro vacío.",
+        help="Este filtro es opcional. Puedes quitar los géneros seleccionados y dejarlo vacío.",
         label_visibility="collapsed",
-        placeholder="Todos los géneros (sin filtro)",
+        placeholder="Todos los géneros",
     )
-    if not selected_genres:
-        st.caption("Sin filtro de género: se consideran todos los géneros.")
     st.markdown("#### 03 · Época")
     selected_years = st.slider(
         "Año de estreno",
@@ -522,17 +512,6 @@ with st.sidebar:
     )
 
 
-reference = movies.loc[movies["title"] == selected_title].iloc[0]
-recommendations = recommender.recommend(
-    title=selected_title,
-    genres=selected_genres,
-    min_year=selected_years[0],
-    max_year=selected_years[1],
-    min_similarity=minimum_similarity,
-    limit=result_limit,
-)
-
-
 # Cabecera principal de la aplicación.
 st.markdown(
     f"""
@@ -556,6 +535,22 @@ st.markdown(
     </div>
     """,
     unsafe_allow_html=True,
+)
+
+
+# La película de referencia es opcional: si se borra, la pantalla queda sin resultados.
+if selected_title is None:
+    st.info("Selecciona una película de referencia cuando quieras comenzar.")
+    st.stop()
+
+reference = movies.loc[movies["title"] == selected_title].iloc[0]
+recommendations = recommender.recommend(
+    title=selected_title,
+    genres=selected_genres,
+    min_year=selected_years[0],
+    max_year=selected_years[1],
+    min_similarity=minimum_similarity,
+    limit=result_limit,
 )
 
 
