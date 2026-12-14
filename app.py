@@ -614,15 +614,16 @@ else:
                 st.progress(min(float(movie.similarity), 1.0), text=None)
 
 
-# Visualiza y permite consultar el detalle de los resultados obtenidos.
+# Compara visualmente la similitud de las recomendaciones.
+# Los datos completos de cada película ya se muestran en sus tarjetas.
 if not recommendations.empty:
     st.markdown(
         """
         <div class="cm-section-heading">
             <div>
-                <div class="cm-section-tag">Explora los resultados</div>
-                <h2>¿Qué tan similares son?</h2>
-                <p>Compara el nivel de coincidencia de cada recomendación.</p>
+                <div class="cm-section-tag">Comparación de resultados</div>
+                <h2>Similitud entre películas</h2>
+                <p>Las barras más largas indican una mayor coincidencia de contenido con tu película de referencia.</p>
             </div>
         </div>
         """,
@@ -653,9 +654,9 @@ if not recommendations.empty:
         paper_bgcolor="#14161d",
         plot_bgcolor="#14161d",
         font=dict(family="Inter, sans-serif", color="#e9e9ed", size=12),
-        margin=dict(l=12, r=48, t=18, b=36),
+        margin=dict(l=18, r=58, t=18, b=42),
         showlegend=False,
-        height=max(300, 48 * len(chart_data)),
+        height=max(340, 58 * len(chart_data)),
         xaxis=dict(
             title="Coincidencia (%)",
             range=[0, max(20, min(110, max_value + 12))],
@@ -667,34 +668,21 @@ if not recommendations.empty:
         yaxis=dict(
             title=None,
             gridcolor="rgba(0,0,0,0)",
-            tickfont=dict(color="#f1f1f4", size=12),
+            tickfont=dict(color="#f1f1f4", size=13),
+            automargin=True,
         ),
     )
 
-    chart_col, table_col = st.columns([1.08, 1], gap="large")
-    with chart_col:
-        with st.container(border=True):
-            st.markdown("#### Coincidencia entre películas")
-            st.plotly_chart(figure, use_container_width=True, config={"displayModeBar": False})
-    with table_col:
-        with st.container(border=True):
-            st.markdown("#### Detalle de resultados")
-            table = recommendations[
-                ["title", "year", "genres", "similarity_pct"]
-            ].rename(
-                columns={
-                    "title": "Película",
-                    "year": "Año",
-                    "genres": "Géneros",
-                    "similarity_pct": "Coincidencia (%)",
-                }
-            )
-            st.dataframe(
-                table,
-                hide_index=True,
-                use_container_width=True,
-                height=min(430, 38 * (len(table) + 1) + 5),
-            )
+    with st.container(border=True):
+        st.plotly_chart(
+            figure,
+            use_container_width=True,
+            config={"displayModeBar": False},
+        )
+        st.caption(
+            "La coincidencia mide similitud entre géneros y palabras clave. "
+            "No representa una probabilidad de que la película te guste."
+        )
 
 
 st.markdown(
