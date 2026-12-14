@@ -37,16 +37,17 @@ st.markdown(
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
+    /* Oculta la barra nativa de Streamlit para evitar que tape la cabecera propia. */
     [data-testid="stHeader"] {
-        background: var(--cm-bg) !important;
-        height: 2.6rem;
+        display: none !important;
+        height: 0 !important;
     }
     [data-testid="stToolbar"], #MainMenu, footer {
         visibility: hidden;
     }
     [data-testid="stMainBlockContainer"] {
         max-width: 1500px;
-        padding: 1.2rem clamp(1rem, 3vw, 3rem) 3rem;
+        padding: 2rem clamp(1rem, 3vw, 3rem) 3rem;
     }
 
     [data-testid="stSidebar"] {
@@ -152,7 +153,8 @@ st.markdown(
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
-        padding: .25rem 0 1.1rem;
+        padding: .65rem 0 1.1rem;
+        margin-top: .25rem;
         margin-bottom: 1.1rem;
         border-bottom: 1px solid var(--cm-border);
     }
@@ -380,7 +382,7 @@ st.markdown(
             max-width: 100%;
         }
         [data-testid="stMainBlockContainer"] {
-            padding: .8rem .85rem 2rem;
+            padding: 1.25rem .85rem 2rem;
         }
         .cm-topbar-note, .cm-catalog-count {
             display: none;
