@@ -1,25 +1,23 @@
 # Informe de verificación
 
-## Resultado de integración continua
-
-<badge>8 pruebas aprobadas</badge>
+**Resultado de integración continua: 8 pruebas aprobadas.**
 
 - Repositorio: `Nicricht/CineMatch`
 - Rama: `feature/cinematch-mvp`
-- Commit verificado: `3eab3822db7b546fa8519d1d7050f270dd74bee9`
-- GitHub Actions: compilación Python correcta y **8 pruebas aprobadas**.
+- Commit de código verificado: `3eab3822db7b546fa8519d1d7050f270dd74bee9`
+- GitHub Actions: compilación Python correcta y 8 pruebas aprobadas.
 - Instalación de dependencias: correcta en GitHub Actions.
 
-## Cobertura de pruebas
+## Casos cubiertos
 
-- Catálogo con al menos 30 registros.
-- Identificadores y títulos únicos.
-- Limpieza de registros incompletos y duplicados.
-- Validación de columnas obligatorias.
-- Exclusión de la película de referencia.
-- Orden descendente por similitud.
-- Filtros de año y género.
-- Inicio de Streamlit y presencia de controles interactivos.
+1. Catálogo con al menos 30 registros.
+2. Identificadores y títulos únicos.
+3. Limpieza de registros incompletos y duplicados.
+4. Validación de columnas obligatorias.
+5. Exclusión de la película de referencia.
+6. Orden descendente por similitud.
+7. Filtros de año y género.
+8. Inicio de Streamlit y presencia de controles interactivos.
 
 ## Pendiente antes de declarar la entrega completa
 

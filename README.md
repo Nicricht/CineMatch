@@ -42,11 +42,14 @@ pytest -q
 python -m compileall -q app.py src tests
 ```
 
+La integración continua de GitHub Actions confirmó 8 pruebas aprobadas. Consulta [docs/QA_REPORT.md](docs/QA_REPORT.md).
+
 ## Entrega académica
 
 - [Ficha del proyecto](docs/PROJECT_SHEET.md)
 - [Prompts documentados](docs/PROMPTS.md)
 - [Trazabilidad de la rúbrica](docs/RUBRIC_TRACEABILITY.md)
+- [Informe de verificación](docs/QA_REPORT.md)
 - [Presentación y guion de cinco minutos](docs/PRESENTATION.md)
 - [Instrucciones de publicación](docs/DEPLOYMENT.md)
 

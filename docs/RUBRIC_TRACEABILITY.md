@@ -2,19 +2,19 @@
 
 La pauta define diez criterios con igual ponderación. Esta matriz conecta cada criterio con evidencia concreta del proyecto.
 
-| Criterio | Evidencia | Qué debe comprobarse |
+| Criterio | Evidencia | Estado comprobado |
 |---|---|---|
-| Problema y persona usuaria | Ficha del proyecto | Problema acotado y usuario identificable. |
-| Datos y limpieza con Pandas | `data/raw/movies.csv`, `src/data.py` | Más de 30 registros, limpieza y transformación reproducible. |
-| Funcionamiento | `app.py`, `README.md` | La aplicación inicia y permite completar el flujo sin errores. |
-| Interactividad | Controles de `app.py` | Selector, multiselect y sliders modifican resultados. |
-| Visualización | Gráfico Plotly y tabla Streamlit | Ambas salidas reflejan los filtros elegidos. |
-| Uso de IA generativa | `docs/METHODOLOGY.md` | Explicar Vibe Coding y revisión humana. |
-| Prompts documentados | `docs/PROMPTS.md` | Al menos tres prompts completos, copiados tal cual. |
-| Calidad del código | Módulos `src/`, `tests/`, CI | Código separado, ejecutable y probado. |
-| Uso responsable | Ficha, metodología y datos | Declarar procedencia, limitaciones y ausencia de datos personales reales. |
-| Presentación | `docs/PRESENTATION.md` | Presentación de cinco minutos con demo y aprendizajes. |
+| Problema y persona usuaria | Ficha del proyecto | Documentado: problema acotado y usuario identificable. |
+| Datos y limpieza con Pandas | `data/raw/movies.csv`, `src/data.py` | 64 registros; limpieza y transformación implementadas. |
+| Funcionamiento | `app.py`, prueba Streamlit AppTest | La prueba automatizada confirma inicio sin excepciones. Falta revisión visual manual y enlace publicado o tres capturas. |
+| Interactividad | Controles de `app.py` | Selector, multiselect y tres sliders implementados; AppTest confirma presencia. |
+| Visualización | Gráfico Plotly y tabla Streamlit | Ambas salidas se construyen a partir del conjunto filtrado; falta comprobación visual en navegador. |
+| Uso de IA generativa | `docs/METHODOLOGY.md` | Documentado: Vibe Coding como apoyo, con revisión humana. |
+| Prompts documentados | `docs/PROMPTS.md` | Tres prompts completos documentados. |
+| Calidad del código | Módulos `src/`, `tests/`, CI | Compilación correcta y 8 pruebas aprobadas en GitHub Actions. |
+| Uso responsable | Ficha, metodología y datos | Se declara procedencia, limitaciones y ausencia de datos personales reales. |
+| Presentación | `docs/PRESENTATION.md` | Guion ajustado a cinco minutos y presentación editable preparada. |
 
-## Estado y cierre
+## Cierre de la entrega
 
-La estructura y la evidencia documental están incorporadas en la rama de trabajo. El criterio de funcionamiento no se considera cerrado hasta ejecutar la app en navegador. Antes de entregar también se debe publicar en Streamlit Community Cloud o adjuntar tres capturas reales de su uso, según la pauta.
+El código y los documentos están incorporados en la rama `feature/cinematch-mvp`. Para cerrar el criterio de funcionamiento, aún se debe ejecutar y revisar visualmente la app en navegador. La pauta acepta una app publicada o, si no se publica, tres capturas reales que muestren su uso.
