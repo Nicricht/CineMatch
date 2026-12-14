@@ -679,7 +679,6 @@ if not recommendations.empty:
                 hide_index=True,
                 use_container_width=True,
                 height=min(430, 38 * (len(table) + 1) + 5),
-                theme="dark",
             )
 
 
