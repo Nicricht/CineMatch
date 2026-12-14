@@ -1,0 +1,65 @@
+movie_id,title,year,genres,keywords
+1,Toy Story,1995,Animation|Adventure|Comedy,toys friendship imagination childhood family
+2,Finding Nemo,2003,Animation|Adventure|Comedy,ocean father son journey underwater family
+3,The Incredibles,2004,Animation|Action|Adventure,superhero family secret identity teamwork action
+4,Up,2009,Animation|Adventure|Comedy,balloon house elderly friendship journey adventure
+5,Coco,2017,Animation|Adventure|Family,music ancestors memory family mexican culture
+6,Inside Out,2015,Animation|Comedy|Family,emotions childhood mind family growing up
+7,Ratatouille,2007,Animation|Comedy|Family,cooking chef paris talent food ambition
+8,How to Train Your Dragon,2010,Animation|Adventure|Fantasy,dragons friendship vikings courage flying
+9,Shrek,2001,Animation|Adventure|Comedy,fairy tale ogre friendship humor fantasy
+10,Zootopia,2016,Animation|Adventure|Comedy,animals city detective prejudice mystery
+11,Spider-Man Into the Spider-Verse,2018,Animation|Action|Adventure,superhero multiverse identity comic action
+12,The Lion King,1994,Animation|Adventure|Drama,lion kingdom family responsibility destiny
+13,Frozen,2013,Animation|Adventure|Comedy,sisters ice magic family kingdom music
+14,Moana,2016,Animation|Adventure|Comedy,ocean island voyage courage mythology
+15,WALL-E,2008,Animation|Adventure|Sci-Fi,robot space earth environment love future
+16,Kung Fu Panda,2008,Animation|Action|Adventure,martial arts panda training destiny comedy
+17,The Matrix,1999,Action|Sci-Fi,reality simulation artificial intelligence rebellion hacker
+18,Inception,2010,Action|Adventure|Sci-Fi,dreams subconscious heist mind reality
+19,Interstellar,2014,Adventure|Drama|Sci-Fi,space time relativity family survival planets
+20,Blade Runner 2049,2017,Drama|Mystery|Sci-Fi,android identity memory future detective
+21,Arrival,2016,Drama|Mystery|Sci-Fi,aliens language communication time science
+22,Dune,2021,Adventure|Drama|Sci-Fi,desert planet prophecy politics survival
+23,Mad Max Fury Road,2015,Action|Adventure|Sci-Fi,post apocalyptic chase desert survival rebellion
+24,Terminator 2 Judgment Day,1991,Action|Sci-Fi|Thriller,cyborg time travel artificial intelligence future
+25,Jurassic Park,1993,Adventure|Sci-Fi|Thriller,dinosaurs island science park survival
+26,Avatar,2009,Action|Adventure|Sci-Fi,alien planet nature colonization conflict
+27,Guardians of the Galaxy,2014,Action|Adventure|Comedy,space team aliens music humor
+28,Iron Man,2008,Action|Adventure|Sci-Fi,technology armor inventor superhero origin
+29,The Dark Knight,2008,Action|Crime|Drama,batman joker crime city justice
+30,Batman Begins,2005,Action|Crime|Drama,batman origin fear crime justice
+31,John Wick,2014,Action|Crime|Thriller,assassin revenge underworld action
+32,Mission Impossible Fallout,2018,Action|Adventure|Thriller,spy espionage stunts global mission
+33,Top Gun Maverick,2022,Action|Drama,aviation pilots training rivalry
+34,Gladiator,2000,Action|Adventure|Drama,rome empire arena revenge honor
+35,The Lord of the Rings The Fellowship of the Ring,2001,Adventure|Drama|Fantasy,ring fellowship middle earth quest magic
+36,Harry Potter and the Sorcerers Stone,2001,Adventure|Family|Fantasy,wizard school magic friendship destiny
+37,Pirates of the Caribbean The Curse of the Black Pearl,2003,Action|Adventure|Fantasy,pirates treasure sea curse adventure
+38,The Princess Bride,1987,Adventure|Comedy|Fantasy,fairy tale romance swordplay humor
+39,Pans Labyrinth,2006,Drama|Fantasy|War,fairy tale fantasy war imagination dark
+40,The Shawshank Redemption,1994,Drama,prison friendship hope freedom perseverance
+41,Forrest Gump,1994,Drama|Romance,life history friendship love journey
+42,The Green Mile,1999,Crime|Drama|Fantasy,prison supernatural compassion justice
+43,The Godfather,1972,Crime|Drama,mafia family power loyalty crime
+44,Pulp Fiction,1994,Crime|Drama,interconnected stories crime dialogue nonlinear
+45,Knives Out,2019,Comedy|Crime|Drama,murder mystery detective family secrets
+46,The Grand Budapest Hotel,2014,Adventure|Comedy|Crime,hotel concierge friendship caper europe
+47,La La Land,2016,Comedy|Drama|Music,musicians jazz romance ambition los angeles
+48,Whiplash,2014,Drama|Music,jazz drummer mentor obsession ambition
+49,The Social Network,2010,Drama,technology startup friendship ambition entrepreneurship
+50,The Imitation Game,2014,Biography|Drama|Thriller,codebreaking mathematics war history
+51,A Beautiful Mind,2001,Biography|Drama,mathematics genius science mental struggle
+52,Get Out,2017,Horror|Mystery|Thriller,psychological horror social tension mystery
+53,A Quiet Place,2018,Drama|Horror|Sci-Fi,creatures silence family survival
+54,The Conjuring,2013,Horror|Mystery|Thriller,haunting paranormal investigators family
+55,Hereditary,2018,Drama|Horror|Mystery,family grief occult secrets psychological
+56,The Sixth Sense,1999,Drama|Mystery|Thriller,child psychologist ghosts twist suspense
+57,Parasite,2019,Drama|Thriller,class conflict family deception suspense
+58,The Truman Show,1998,Comedy|Drama|Sci-Fi,reality television surveillance identity freedom
+59,Eternal Sunshine of the Spotless Mind,2004,Drama|Romance|Sci-Fi,memory relationship love science
+60,The Notebook,2004,Drama|Romance,love memory relationship years romance
+61,Pride and Prejudice,2005,Drama|Romance,period romance family class england
+62,Titanic,1997,Drama|Romance,ship disaster love history survival
+63,The Martian,2015,Adventure|Drama|Sci-Fi,mars astronaut science survival humor
+64,The Prestige,2006,Drama|Mystery|Sci-Fi,magicians rivalry illusion obsession science
