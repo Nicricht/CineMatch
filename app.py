@@ -538,9 +538,8 @@ st.markdown(
 )
 
 
-# La película de referencia es opcional: si se borra, la pantalla queda sin resultados.
+# Si no hay película de referencia, no se muestran resultados.
 if selected_title is None:
-    st.info("Selecciona una película de referencia cuando quieras comenzar.")
     st.stop()
 
 reference = movies.loc[movies["title"] == selected_title].iloc[0]
