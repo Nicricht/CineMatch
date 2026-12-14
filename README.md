@@ -2,6 +2,16 @@
 
 CinemaMatch ayuda a descubrir películas similares a partir de un título de referencia. La persona elige una película, ajusta filtros y recibe recomendaciones explicables según géneros y palabras clave.
 
+## Desarrollar en GitHub Codespaces
+
+El repositorio incluye una configuración de desarrollo para abrir el proyecto en Visual Studio Code desde el navegador. Consulta [docs/CODESPACES.md](docs/CODESPACES.md).
+
+1. Abre este repositorio y selecciona la rama `feature/cinematch-mvp`.
+2. Pulsa **Code → Codespaces → Create codespace on feature/cinematch-mvp**.
+3. Espera a que se instalen las dependencias.
+4. En la terminal integrada ejecuta `streamlit run app.py`.
+5. Abre el puerto 8501 cuando Codespaces lo indique.
+
 ## Ejecutar localmente
 
 En Windows PowerShell:
