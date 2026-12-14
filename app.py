@@ -37,17 +37,24 @@ st.markdown(
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    /* Oculta la barra nativa de Streamlit para evitar que tape la cabecera propia. */
+    /* Conserva el control nativo para abrir y cerrar la barra lateral. */
     [data-testid="stHeader"] {
-        display: none !important;
-        height: 0 !important;
+        display: flex !important;
+        visibility: visible !important;
+        background: var(--cm-bg) !important;
+        height: 2.5rem !important;
+        min-height: 2.5rem !important;
+        z-index: 1000;
     }
-    [data-testid="stToolbar"], #MainMenu, footer {
+    [data-testid="stToolbar"] {
+        visibility: visible !important;
+    }
+    #MainMenu, footer {
         visibility: hidden;
     }
     [data-testid="stMainBlockContainer"] {
         max-width: 1500px;
-        padding: 2rem clamp(1rem, 3vw, 3rem) 3rem;
+        padding: .9rem clamp(1rem, 3vw, 3rem) 3rem;
     }
 
     [data-testid="stSidebar"] {
