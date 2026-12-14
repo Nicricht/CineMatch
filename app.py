@@ -131,6 +131,21 @@ st.markdown(
     .muted-copy {
         color: var(--cm-muted) !important;
     }
+    [data-testid="stSidebar"] [data-testid="stButton"] > button {
+        min-height: 2rem;
+        padding: .25rem .45rem;
+        border: 1px solid #555966;
+        border-radius: 8px;
+        background: #1b1e27;
+        color: #f5f5f7 !important;
+        font-size: .72rem;
+        font-weight: 700;
+    }
+    [data-testid="stSidebar"] [data-testid="stButton"] > button:hover {
+        border-color: var(--cm-gold);
+        color: var(--cm-gold) !important;
+        background: #242630;
+    }
 
     .cm-topbar {
         display: flex;
@@ -444,15 +459,28 @@ with st.sidebar:
         help="Esta película será el punto de partida para calcular las similitudes.",
         label_visibility="collapsed",
     )
-    st.markdown("#### 02 · Tus géneros")
+    genre_heading, genre_action = st.columns([3, 1])
+    with genre_heading:
+        st.markdown("#### 02 · Tus géneros")
+    with genre_action:
+        st.button(
+            "Limpiar",
+            key="clear_genre_filter",
+            help="Quitar todos los géneros seleccionados y considerar todos los géneros.",
+            use_container_width=True,
+            on_click=lambda: st.session_state.update({"genre_filter": []}),
+        )
     selected_genres = st.multiselect(
         "Géneros que te interesan",
         options=genres_available,
         default=[],
-        help="Al elegir géneros, se mostrarán películas que coincidan con al menos uno.",
+        key="genre_filter",
+        help="Selecciona uno o más géneros. Pulsa Limpiar para dejar este filtro vacío.",
         label_visibility="collapsed",
-        placeholder="Selecciona uno o más géneros",
+        placeholder="Todos los géneros (sin filtro)",
     )
+    if not selected_genres:
+        st.caption("Sin filtro de género: se consideran todos los géneros.")
     st.markdown("#### 03 · Época")
     selected_years = st.slider(
         "Año de estreno",
