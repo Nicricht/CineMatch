@@ -22,13 +22,13 @@ Estas tres solicitudes se copiaron de mensajes del usuario durante la revisión 
 
 > No se ve la palabra en los recuadros, por tanto las palabras deben ser de color negro, por otro lado hay muy pocas peliculas, y en el video para el profe que quiero mostrar por lo menos 2 pciones
 
-Resultado: contraste del selector y ampliación del catálogo de 64 a 100 títulos; se propusieron dos escenarios de demostración.
+Resultado: contraste del selector y ampliación del catálogo de 64 a 100 títulos; se prepararon dos escenarios de demostración.
 
 ### B. Simplificación de la experiencia
 
 > No entiedno la finalidad de detalle de resultados=== la tabla se ve fea, como si lo hubiera pegado en algún lugar
 
-Resultado: se retiró la tabla redundante y se amplió el gráfico dinámico, que sigue cumpliendo el requisito de visualización.
+Resultado: se retiró la tabla redundante y se priorizaron las tarjetas y el gráfico dinámico.
 
 ### C. Selectores opcionales
 
@@ -38,4 +38,6 @@ Resultado: se retiró el botón adicional, se permitió el estado vacío de ambo
 
 ## Revisión humana y correcciones
 
-La persona desarrolladora ejecutó la aplicación, detectó defectos mediante capturas, solicitó correcciones y comprobó resultados durante el desarrollo. Entre las correcciones realizadas están el contraste, la eliminación del argumento no admitido `theme` de `st.dataframe`, la ampliación del catálogo, la simplificación del gráfico y el estado vacío de los filtros. Se corrigió una entrada duplicada durante la ampliación del catálogo. Las modificaciones de código se realizaron con apoyo de IA; no se atribuye a la persona una edición manual de líneas que no esté acreditada. Los cambios manuales iniciales de integración de pósteres se realizaron en `app.py`, `src/data.py` y el recurso de imagen predeterminada; la columna del CSV se completó después con apoyo de IA. La verificación automatizada del commit de código `d9fcdbc` fue exitosa. Falta la revisión visual final en navegador y las evidencias de entrega.
+La persona desarrolladora ejecutó la aplicación, detectó defectos mediante capturas, solicitó correcciones y comprobó resultados durante el desarrollo. Entre las correcciones realizadas están el contraste, la eliminación del argumento no admitido `theme` de `st.dataframe`, la ampliación del catálogo, la simplificación del gráfico y el estado vacío de los filtros. Se corrigió una entrada duplicada durante la ampliación del catálogo. Las modificaciones de código se realizaron con apoyo de IA; no se atribuye a la persona una edición manual de líneas que no esté acreditada. Los cambios manuales iniciales de integración de pósteres se realizaron en `app.py`, `src/data.py` y el recurso de imagen predeterminada; la columna del CSV se completó después con apoyo de IA. La verificación automatizada del commit de código `d9fcdbc` fue exitosa.
+
+La revisión visual final se completó con tres capturas: pantalla inicial y dos búsquedas con películas de referencia distintas. Las capturas se compilaron en un PDF de evidencias y el video de demostración se compartió en Drive: [carpeta de entrega](https://drive.google.com/drive/folders/1mSVSPb0mdIFa7nurfVf6NyzyhYEGlJAe).
