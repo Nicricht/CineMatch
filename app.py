@@ -1,89 +1,387 @@
+import html
+
 import plotly.express as px
 import streamlit as st
 
 from src.data import load_movies
 from src.recommender import ContentRecommender
 
+
 st.set_page_config(
-    page_title="CinemaMatch",
+    page_title="CinemaMatch | Descubre tu próxima película",
     page_icon="🎬",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
+# Identidad visual y estilos responsive de CinemaMatch.
 st.markdown(
     """
     <style>
-    :root { color-scheme: dark; }
-    html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
-        background: #10141c;
-        color: #f8fafc !important;
+    :root {
+        color-scheme: dark;
+        --cm-bg: #0b0c10;
+        --cm-panel: #14161d;
+        --cm-panel-soft: #191b23;
+        --cm-border: #2b2e38;
+        --cm-text: #f5f5f7;
+        --cm-muted: #a6a8b2;
+        --cm-gold: #e5b75b;
+        --cm-red: #c94b5b;
     }
+
+    html, body, .stApp, [data-testid="stAppViewContainer"],
+    [data-testid="stMain"], [data-testid="stMainBlockContainer"] {
+        background: var(--cm-bg) !important;
+        color: var(--cm-text) !important;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    [data-testid="stHeader"] {
+        background: var(--cm-bg) !important;
+        height: 2.6rem;
+    }
+    [data-testid="stToolbar"], #MainMenu, footer {
+        visibility: hidden;
+    }
+    [data-testid="stMainBlockContainer"] {
+        max-width: 1500px;
+        padding: 1.2rem clamp(1rem, 3vw, 3rem) 3rem;
+    }
+
     [data-testid="stSidebar"] {
-        background: #171d27;
-        color: #f8fafc !important;
+        background: #111319 !important;
+        border-right: 1px solid var(--cm-border);
+        min-width: 285px;
+        max-width: 285px;
     }
+    [data-testid="stSidebar"] > div:first-child {
+        padding-top: 1.4rem;
+    }
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
     [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
     [data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
     [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] *,
+    [data-testid="stSidebar"] p {
+        color: var(--cm-text) !important;
+    }
     [data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {
-        color: #f8fafc !important;
+        color: var(--cm-muted) !important;
     }
-    [data-testid="stMarkdownContainer"] p,
-    [data-testid="stMarkdownContainer"] li,
-    [data-testid="stMetricLabel"],
-    [data-testid="stMetricLabel"] *,
-    [data-testid="stMetricValue"],
-    [data-testid="stMetricValue"] *,
-    [data-testid="stMetricDelta"],
-    [data-testid="stMetricDelta"] *,
-    [data-testid="stCaptionContainer"],
-    [data-testid="stCaptionContainer"] * {
-        color: #f8fafc !important;
+    [data-testid="stSidebar"] [data-baseweb="select"] > div {
+        background: #1b1e27 !important;
+        border: 1px solid #383b46 !important;
+        border-radius: 9px !important;
     }
-    [data-testid="stWidgetLabel"] *,
+    [data-testid="stSidebar"] [data-baseweb="select"] *,
+    [data-testid="stSidebar"] input {
+        color: var(--cm-text) !important;
+    }
+    [data-testid="stSidebar"] [data-baseweb="tag"] {
+        background: rgba(201, 75, 91, .2) !important;
+        border: 1px solid rgba(201, 75, 91, .45);
+    }
+    [data-testid="stSidebar"] [data-baseweb="tag"] * {
+        color: #fff !important;
+    }
+    [role="listbox"], [role="option"] {
+        background: #1b1e27 !important;
+        color: #fff !important;
+    }
+    [role="option"]:hover {
+        background: #303440 !important;
+    }
     [data-testid="stSlider"] label,
     [data-testid="stSlider"] [data-testid="stTickBarMin"],
     [data-testid="stSlider"] [data-testid="stTickBarMax"] {
-        color: #f8fafc !important;
+        color: var(--cm-text) !important;
     }
-    [data-testid="stSidebar"] [data-baseweb="select"] > div {
-        background: #f8fafc;
+    [data-testid="stSlider"] [data-baseweb="slider"] div[role="slider"] {
+        background: var(--cm-gold) !important;
+        border-color: var(--cm-gold) !important;
     }
-    [data-testid="stSidebar"] [data-baseweb="select"] *,
-    [role="listbox"] [role="option"] {
-        color: #1f2937 !important;
+
+    [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMarkdownContainer"] li,
+    [data-testid="stCaptionContainer"],
+    [data-testid="stCaptionContainer"] *,
+    [data-testid="stMetricLabel"],
+    [data-testid="stMetricLabel"] *,
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricValue"] * {
+        color: var(--cm-text);
     }
-    [data-testid="stSidebar"] [data-baseweb="tag"] {
-        background: #d7aa55;
+    [data-testid="stCaptionContainer"] *,
+    .muted-copy {
+        color: var(--cm-muted) !important;
     }
-    [data-testid="stSidebar"] [data-baseweb="tag"] * {
-        color: #10141c !important;
+
+    .cm-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: .25rem 0 1.1rem;
+        margin-bottom: 1.1rem;
+        border-bottom: 1px solid var(--cm-border);
     }
-    .block-container { max-width: 1180px; padding-top: 2rem; }
-    .cinema-kicker { color: #d7aa55; font-size: .78rem; font-weight: 700; letter-spacing: .18em; }
-    .cinema-title { font-size: 2.7rem; line-height: 1.08; font-weight: 750; color: #fff; margin: .35rem 0; }
-    .cinema-subtitle { color: #d5dce6; font-size: 1.05rem; max-width: 760px; }
-    .cinema-note { color: #cbd5e1; font-size: .9rem; margin-top: .6rem; }
-    div[data-testid="stMetric"] {
-        background: #1a2230;
-        border: 1px solid #2c3748;
-        padding: 14px;
+    .cm-brand {
+        display: flex;
+        align-items: center;
+        gap: .65rem;
+        color: #fff;
+        font-size: 1.05rem;
+        font-weight: 850;
+        letter-spacing: .12em;
+    }
+    .cm-brand-mark {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        color: #15110a;
+        background: linear-gradient(145deg, #f0cd7b, #c78e35);
+        font-size: 1.05rem;
+        letter-spacing: 0;
+    }
+    .cm-brand span span {
+        color: var(--cm-gold);
+    }
+    .cm-topbar-note {
+        color: var(--cm-muted);
+        font-size: .7rem;
+        font-weight: 750;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+    }
+    .cm-hero {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding: 1.1rem 0 1.65rem;
+    }
+    .cm-eyebrow {
+        color: var(--cm-gold);
+        font-size: .7rem;
+        font-weight: 800;
+        letter-spacing: .19em;
+        text-transform: uppercase;
+        margin-bottom: .65rem;
+    }
+    .cm-hero h1 {
+        color: #fff;
+        font-size: clamp(2rem, 4vw, 3.35rem);
+        font-weight: 850;
+        line-height: 1.04;
+        letter-spacing: -.045em;
+        margin: 0 0 .75rem;
+    }
+    .cm-hero h1 em {
+        color: var(--cm-gold);
+        font-style: normal;
+    }
+    .cm-hero p {
+        max-width: 680px;
+        color: #b9bbc4;
+        font-size: 1rem;
+        line-height: 1.65;
+        margin: 0;
+    }
+    .cm-catalog-count {
+        flex: 0 0 auto;
+        text-align: right;
+        padding: .8rem 1rem;
+        border: 1px solid var(--cm-border);
         border-radius: 12px;
-        color: #f8fafc !important;
+        background: linear-gradient(145deg, #191b22, #111319);
     }
+    .cm-catalog-count strong {
+        display: block;
+        color: var(--cm-gold);
+        font-size: 1.7rem;
+        line-height: 1.1;
+    }
+    .cm-catalog-count span {
+        color: var(--cm-muted);
+        font-size: .62rem;
+        font-weight: 750;
+        letter-spacing: .12em;
+    }
+    .cm-section-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        margin: 1.25rem 0 .85rem;
+    }
+    .cm-section-heading h2 {
+        color: #fff;
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: -.025em;
+        margin: .15rem 0 0;
+    }
+    .cm-section-heading p {
+        color: var(--cm-muted);
+        font-size: .82rem;
+        margin: .25rem 0 0;
+    }
+    .cm-section-tag {
+        color: var(--cm-gold);
+        font-size: .65rem;
+        font-weight: 800;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+    }
+    .cm-selected-title {
+        color: #fff;
+        font-size: 1.8rem;
+        font-weight: 850;
+        letter-spacing: -.035em;
+        margin: .25rem 0 .35rem;
+    }
+    .cm-meta-line {
+        color: var(--cm-muted);
+        font-size: .86rem;
+        line-height: 1.6;
+    }
+    .cm-pill {
+        display: inline-block;
+        margin: .55rem .35rem 0 0;
+        padding: .28rem .58rem;
+        border: 1px solid #3a3d47;
+        border-radius: 999px;
+        background: #1b1e26;
+        color: #e9e9ed;
+        font-size: .68rem;
+        font-weight: 650;
+    }
+    .cm-card-title {
+        color: #fff;
+        font-size: 1.08rem;
+        font-weight: 800;
+        line-height: 1.25;
+        margin: .45rem 0 .25rem;
+    }
+    .cm-card-meta {
+        min-height: 2.4rem;
+        color: var(--cm-muted);
+        font-size: .76rem;
+        line-height: 1.5;
+    }
+    .cm-match-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+        margin-top: .75rem;
+        color: #d9dbe1;
+        font-size: .72rem;
+        font-weight: 750;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+    .cm-match-value {
+        color: var(--cm-gold);
+        font-size: .9rem;
+        font-weight: 850;
+    }
+    .cm-footer {
+        border-top: 1px solid var(--cm-border);
+        margin-top: 2rem;
+        padding-top: 1rem;
+        color: #858894;
+        font-size: .72rem;
+        line-height: 1.6;
+    }
+
     div[data-testid="stVerticalBlockBorderWrapper"] {
-        border-color: #303b4c;
-        border-radius: 12px;
-        background: #171e29;
+        background: linear-gradient(150deg, #191b23 0%, #12141a 100%) !important;
+        border: 1px solid #30333e !important;
+        border-radius: 15px !important;
+        padding: .35rem;
     }
-    .stButton button { border-radius: 8px; }
+    [data-testid="stImage"] {
+        overflow: hidden;
+        border-radius: 10px;
+    }
+    [data-testid="stImage"] img {
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+    [data-testid="stMetric"] {
+        background: #1b1e27;
+        border: 1px solid #30343f;
+        border-radius: 11px;
+        padding: .8rem;
+    }
+    [data-testid="stMetricLabel"] *,
+    [data-testid="stMetricValue"] * {
+        color: #f5f5f7 !important;
+    }
+    [data-testid="stProgress"] > div {
+        background: #30333d !important;
+        border-radius: 99px;
+    }
+    [data-testid="stProgress"] > div > div {
+        background: linear-gradient(90deg, #bd4655, #e5b75b) !important;
+        border-radius: 99px;
+    }
+    .stDataFrame, [data-testid="stDataFrame"] {
+        border: 1px solid #30343f;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    .stPlotlyChart {
+        border: 1px solid #30343f;
+        border-radius: 12px;
+        background: #14161d;
+        padding: .4rem;
+    }
+
+    @media (max-width: 760px) {
+        [data-testid="stSidebar"] {
+            min-width: 0;
+            max-width: 100%;
+        }
+        [data-testid="stMainBlockContainer"] {
+            padding: .8rem .85rem 2rem;
+        }
+        .cm-topbar-note, .cm-catalog-count {
+            display: none;
+        }
+        .cm-hero {
+            display: block;
+            padding-top: .5rem;
+        }
+        .cm-hero h1 {
+            font-size: 2.15rem;
+        }
+        .cm-section-heading {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+        [data-testid="stMain"] .stHorizontalBlock {
+            flex-wrap: wrap;
+            gap: .8rem;
+        }
+        [data-testid="stMain"] .stHorizontalBlock > div {
+            min-width: min(100%, 220px);
+            flex: 1 1 220px;
+        }
+    }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
 
+# Carga el catálogo y prepara el recomendador una sola vez por sesión de caché.
 @st.cache_data
 def get_movies():
     return load_movies()
@@ -101,17 +399,8 @@ except (OSError, ValueError) as error:
     st.error(f"No fue posible cargar el catálogo: {error}")
     st.stop()
 
-st.markdown('<div class="cinema-kicker">DESCUBRIMIENTO DE PELÍCULAS</div>', unsafe_allow_html=True)
-st.markdown('<div class="cinema-title">Tu próxima película empieza aquí.</div>', unsafe_allow_html=True)
-st.markdown(
-    '<div class="cinema-subtitle">Selecciona una película que te guste y descubre otras con géneros y temas similares. Puedes afinar los resultados según tus preferencias.</div>',
-    unsafe_allow_html=True,
-)
-st.markdown(
-    '<div class="cinema-note">Las sugerencias se calculan a partir de la película elegida y los filtros que configures. CinemaMatch no utiliza todavía un historial personal.</div>',
-    unsafe_allow_html=True,
-)
 
+# Los filtros conservan el mismo comportamiento del recomendador original.
 genres_available = sorted(
     {genre for value in movies["genres"] for genre in value.split("|")}
 )
@@ -119,26 +408,45 @@ year_min = int(movies["year"].min())
 year_max = int(movies["year"].max())
 
 with st.sidebar:
-    st.markdown("## Explorar")
-    st.caption("1. Elige una película que te guste. 2. Ajusta los filtros. 3. Descubre títulos similares.")
+    st.markdown(
+        """
+        <div class="cm-brand">
+            <div class="cm-brand-mark">▶</div>
+            <span>CINEMA<span>MATCH</span></span>
+        </div>
+        <div class="cm-eyebrow" style="margin-top:1.5rem;">Tu espacio de descubrimiento</div>
+        <div style="color:#a6a8b2;font-size:.82rem;line-height:1.55;margin-bottom:1.25rem;">
+            Ajusta los filtros y encuentra películas con contenido similar a tus favoritas.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown("#### 01 · Película de referencia")
     selected_title = st.selectbox(
         "Una película que te gusta",
         options=movies["title"].tolist(),
         index=movies["title"].tolist().index("Toy Story"),
-        help="Usaremos esta película como punto de partida para encontrar otras parecidas.",
+        help="Esta película será el punto de partida para calcular las similitudes.",
+        label_visibility="collapsed",
     )
+    st.markdown("#### 02 · Tus géneros")
     selected_genres = st.multiselect(
         "Géneros que te interesan",
         options=genres_available,
         default=[],
-        help="Si seleccionas varios, se mostrarán películas que coincidan con al menos uno.",
+        help="Al elegir géneros, se mostrarán películas que coincidan con al menos uno.",
+        label_visibility="collapsed",
+        placeholder="Selecciona uno o más géneros",
     )
+    st.markdown("#### 03 · Época")
     selected_years = st.slider(
         "Año de estreno",
         min_value=year_min,
         max_value=year_max,
         value=(1990, year_max),
+        label_visibility="collapsed",
     )
+    st.markdown("#### 04 · Nivel de parecido")
     minimum_similarity = st.slider(
         "Parecido mínimo",
         min_value=0.0,
@@ -147,14 +455,29 @@ with st.sidebar:
         step=0.05,
         format="%.2f",
         help="Un valor mayor exige más coincidencia entre géneros y palabras clave.",
+        label_visibility="collapsed",
     )
+    st.markdown("#### 05 · Cantidad de resultados")
     result_limit = st.slider(
         "Cantidad de recomendaciones",
         min_value=3,
         max_value=10,
         value=6,
         step=1,
+        label_visibility="collapsed",
     )
+    st.markdown(
+        f"""
+        <div style="border-top:1px solid #30333e;margin-top:1.3rem;padding-top:1rem;
+                    color:#858894;font-size:.7rem;line-height:1.6;">
+            CATÁLOGO DISPONIBLE<br>
+            <strong style="color:#e5b75b;font-size:1rem;">{len(movies)} películas</strong><br>
+            Tus filtros se aplican al instante.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
 
 reference = movies.loc[movies["title"] == selected_title].iloc[0]
 recommendations = recommender.recommend(
@@ -166,45 +489,130 @@ recommendations = recommender.recommend(
     limit=result_limit,
 )
 
-st.divider()
-st.subheader("Tu punto de partida")
-reference_col, metric_one, metric_two, metric_three = st.columns([2, 1, 1, 1])
-with reference_col:
-    st.image(reference["poster_url"], width=220)
-    st.markdown(f"### {reference['title']}")
-    st.caption(f"{int(reference['year'])} · {reference['genres'].replace('|', ' · ')}")
-with metric_one:
-    st.metric("Películas en catálogo", len(movies))
-with metric_two:
-    st.metric("Géneros disponibles", len(genres_available))
-with metric_three:
-    st.metric("Coincidencias", len(recommendations))
 
-st.subheader("Recomendaciones")
+# Cabecera principal de la aplicación.
+st.markdown(
+    """
+    <div class="cm-topbar">
+        <div class="cm-brand">
+            <div class="cm-brand-mark">▶</div>
+            <span>CINEMA<span>MATCH</span></span>
+        </div>
+        <div class="cm-topbar-note">Descubre · Explora · Disfruta</div>
+    </div>
+    <div class="cm-hero">
+        <div>
+            <div class="cm-eyebrow">Tu próxima historia comienza aquí</div>
+            <h1>Encuentra tu próxima <em>película.</em></h1>
+            <p>Elige un título que te guste y descubre nuevas películas que comparten sus géneros y temas. Personaliza la búsqueda a tu manera.</p>
+        </div>
+        <div class="cm-catalog-count">
+            <strong>64</strong>
+            <span>TÍTULOS PARA DESCUBRIR</span>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+
+# Presenta la película elegida y un resumen del catálogo filtrado.
+st.markdown(
+    """
+    <div class="cm-section-heading">
+        <div>
+            <div class="cm-section-tag">Tu selección</div>
+            <h2>Tu punto de partida</h2>
+            <p>La película que utilizaremos para encontrar títulos similares.</p>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+with st.container(border=True):
+    reference_col, details_col = st.columns([0.85, 2.4], gap="large")
+    with reference_col:
+        st.image(reference["poster_url"], use_container_width=True)
+    with details_col:
+        st.markdown(
+            f'<div class="cm-selected-title">{html.escape(str(reference["title"]))}</div>',
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            f'<div class="cm-meta-line">{int(reference["year"])} &nbsp;·&nbsp; '
+            f'{html.escape(str(reference["genres"]).replace("|", " · "))}</div>',
+            unsafe_allow_html=True,
+        )
+        for genre in str(reference["genres"]).split("|"):
+            st.markdown(
+                f'<span class="cm-pill">{html.escape(genre)}</span>',
+                unsafe_allow_html=True,
+            )
+        st.write("")
+        metric_one, metric_two, metric_three = st.columns(3)
+        metric_one.metric("Películas en catálogo", len(movies))
+        metric_two.metric("Géneros disponibles", len(genres_available))
+        metric_three.metric("Coincidencias", len(recommendations))
+
+
+# Muestra las recomendaciones en tarjetas con póster, metadatos y nivel de similitud.
+st.markdown(
+    f"""
+    <div class="cm-section-heading">
+        <div>
+            <div class="cm-section-tag">Selección para ti</div>
+            <h2>Películas que podrían gustarte</h2>
+            <p>{len(recommendations)} resultados según la película elegida y los filtros aplicados.</p>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
 if recommendations.empty:
-    st.info("No encontramos coincidencias con estos filtros. Prueba ampliar el rango de años o reducir la similitud mínima.")
+    st.info(
+        "No encontramos coincidencias con estos filtros. "
+        "Prueba ampliar el rango de años o reducir el parecido mínimo."
+    )
 else:
-    cards = st.columns(3)
+    cards = st.columns(3, gap="medium")
 
     for index, movie in enumerate(recommendations.itertuples()):
         with cards[index % 3]:
             with st.container(border=True):
-                st.image(
-                    movie.poster_url,
-                    use_container_width=True
-                )
-
-                st.markdown(f"### {movie.title}")
-
-                st.caption(
-                    f"{movie.year} · {movie.genres.replace('|', ' · ')}"
-                )
-
-                st.progress(min(float(movie.similarity), 1.0))
-
+                st.image(movie.poster_url, use_container_width=True)
                 st.markdown(
-                    f"**Coincidencia: {movie.similarity_pct:.1f}%**"
+                    f'<div class="cm-card-title">{html.escape(str(movie.title))}</div>',
+                    unsafe_allow_html=True,
                 )
+                st.markdown(
+                    f'<div class="cm-card-meta">{int(movie.year)} &nbsp;·&nbsp; '
+                    f'{html.escape(str(movie.genres).replace("|", " · "))}</div>',
+                    unsafe_allow_html=True,
+                )
+                st.markdown(
+                    f'<div class="cm-match-row"><span>Coincidencia</span>'
+                    f'<span class="cm-match-value">{movie.similarity_pct:.1f}%</span></div>',
+                    unsafe_allow_html=True,
+                )
+                st.progress(min(float(movie.similarity), 1.0), text=None)
+
+
+# Visualiza y permite consultar el detalle de los resultados obtenidos.
+if not recommendations.empty:
+    st.markdown(
+        """
+        <div class="cm-section-heading">
+            <div>
+                <div class="cm-section-tag">Explora los resultados</div>
+                <h2>¿Qué tan similares son?</h2>
+                <p>Compara el nivel de coincidencia de cada recomendación.</p>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     chart_data = recommendations.sort_values("similarity_pct", ascending=True)
     figure = px.bar(
@@ -213,40 +621,75 @@ else:
         y="title",
         orientation="h",
         labels={"similarity_pct": "Coincidencia (%)", "title": "Película"},
-        title="Coincidencia entre películas",
         text="similarity_pct",
     )
     figure.update_traces(
-        marker_color="#d7aa55",
+        marker_color="#e5b75b",
+        marker_line_color="#f2d28c",
+        marker_line_width=0.5,
         texttemplate="%{text:.1f}%",
         textposition="outside",
         cliponaxis=False,
+        hovertemplate="<b>%{y}</b><br>Coincidencia: %{x:.1f}%<extra></extra>",
     )
+    max_value = float(chart_data["similarity_pct"].max())
     figure.update_layout(
         template="plotly_dark",
-        paper_bgcolor="#10141c",
-        plot_bgcolor="#10141c",
-        font_color="#e8edf4",
-        title_font_color="#ffffff",
-        margin=dict(l=10, r=45, t=55, b=20),
-        xaxis=dict(range=[0, min(110, max(20, float(chart_data["similarity_pct"].max()) + 15))]),
-        yaxis_title=None,
-        height=max(320, 48 * len(chart_data)),
+        paper_bgcolor="#14161d",
+        plot_bgcolor="#14161d",
+        font=dict(family="Inter, sans-serif", color="#e9e9ed", size=12),
+        margin=dict(l=12, r=48, t=18, b=36),
+        showlegend=False,
+        height=max(300, 48 * len(chart_data)),
+        xaxis=dict(
+            title="Coincidencia (%)",
+            range=[0, max(20, min(110, max_value + 12))],
+            gridcolor="#30333e",
+            zerolinecolor="#444854",
+            tickfont=dict(color="#b8bbc5"),
+            title_font=dict(color="#b8bbc5"),
+        ),
+        yaxis=dict(
+            title=None,
+            gridcolor="rgba(0,0,0,0)",
+            tickfont=dict(color="#f1f1f4", size=12),
+        ),
     )
-    st.plotly_chart(figure, use_container_width=True)
 
-    st.subheader("Detalle de resultados")
-    table = recommendations[["title", "year", "genres", "similarity_pct"]].rename(
-        columns={
-            "title": "Película",
-            "year": "Año",
-            "genres": "Géneros",
-            "similarity_pct": "Coincidencia (%)",
-        }
-    )
-    st.dataframe(table, hide_index=True, use_container_width=True)
+    chart_col, table_col = st.columns([1.08, 1], gap="large")
+    with chart_col:
+        with st.container(border=True):
+            st.markdown("#### Coincidencia entre películas")
+            st.plotly_chart(figure, use_container_width=True, config={"displayModeBar": False})
+    with table_col:
+        with st.container(border=True):
+            st.markdown("#### Detalle de resultados")
+            table = recommendations[
+                ["title", "year", "genres", "similarity_pct"]
+            ].rename(
+                columns={
+                    "title": "Película",
+                    "year": "Año",
+                    "genres": "Géneros",
+                    "similarity_pct": "Coincidencia (%)",
+                }
+            )
+            st.dataframe(
+                table,
+                hide_index=True,
+                use_container_width=True,
+                height=min(430, 38 * (len(table) + 1) + 5),
+                theme="dark",
+            )
 
-st.caption(
-    "La coincidencia compara géneros y palabras clave del catálogo. No representa una calificación, "
-    "una probabilidad de gusto personal ni una opinión crítica."
+
+st.markdown(
+    """
+    <div class="cm-footer">
+        CINEMAMATCH &nbsp;·&nbsp; RECOMENDACIONES BASADAS EN CONTENIDO<br>
+        La coincidencia compara géneros y palabras clave del catálogo. No representa una calificación,
+        una probabilidad de gusto personal ni una opinión crítica.
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
