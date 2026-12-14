@@ -371,6 +371,19 @@ st.markdown(
         background: linear-gradient(90deg, #bd4655, #e5b75b) !important;
         border-radius: 99px;
     }
+    [data-testid="stMain"] [data-testid="stButton"] > button {
+        min-height: 2.35rem;
+        border: 1px solid #e5b75b !important;
+        border-radius: 9px !important;
+        background: #e5b75b !important;
+        color: #17130b !important;
+        font-weight: 800 !important;
+    }
+    [data-testid="stMain"] [data-testid="stButton"] > button:hover {
+        border-color: #f4d38d !important;
+        background: #f4d38d !important;
+        color: #17130b !important;
+    }
     .stDataFrame, [data-testid="stDataFrame"] {
         border: 1px solid #30343f;
         border-radius: 12px;
@@ -429,6 +442,10 @@ def get_movies():
 @st.cache_resource
 def get_recommender():
     return ContentRecommender(get_movies())
+
+
+def select_featured_movie(title):
+    st.session_state["reference_movie"] = title
 
 
 try:
@@ -547,8 +564,61 @@ st.markdown(
 )
 
 
-# Si no hay película de referencia, no se muestran resultados.
+# Si aún no se ha elegido una referencia, muestra una galería inicial del catálogo.
 if selected_title is None:
+    st.markdown(
+        """
+        <div class="cm-section-heading">
+            <div>
+                <div class="cm-section-tag">Empieza a descubrir</div>
+                <h2>Películas para explorar</h2>
+                <p>Elige una de estas películas para comenzar a recibir recomendaciones.</p>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    featured_titles = [
+        "Toy Story",
+        "Interstellar",
+        "The Dark Knight",
+        "Coco",
+        "Dune",
+        "Parasite",
+    ]
+    featured_movies = (
+        movies.set_index("title")
+        .reindex(featured_titles)
+        .dropna(subset=["movie_id"])
+        .reset_index()
+    )
+    featured_columns = st.columns(len(featured_movies), gap="small")
+
+    for column, movie in zip(featured_columns, featured_movies.itertuples(index=False)):
+        with column:
+            with st.container(border=True):
+                st.image(movie.poster_url, use_container_width=True)
+                st.markdown(
+                    f'<div class="cm-card-title">{html.escape(str(movie.title))}</div>',
+                    unsafe_allow_html=True,
+                )
+                st.markdown(
+                    f'<div class="cm-card-meta">{int(movie.year)} &nbsp;·&nbsp; '
+                    f'{html.escape(str(movie.genres).replace("|", " · "))}</div>',
+                    unsafe_allow_html=True,
+                )
+                st.button(
+                    "Elegir película",
+                    key=f"featured_movie_{movie.movie_id}",
+                    on_click=select_featured_movie,
+                    args=(movie.title,),
+                    use_container_width=True,
+                )
+
+    st.caption(
+        "Estas películas son una muestra del catálogo. También puedes elegir cualquier otro título desde el selector."
+    )
     st.stop()
 
 reference = movies.loc[movies["title"] == selected_title].iloc[0]
