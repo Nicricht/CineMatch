@@ -14,14 +14,69 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .stApp { background: #10141c; color: #f3f4f6; }
-    [data-testid="stSidebar"] { background: #171d27; }
+    :root { color-scheme: dark; }
+    html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+        background: #10141c;
+        color: #f8fafc !important;
+    }
+    [data-testid="stSidebar"] {
+        background: #171d27;
+        color: #f8fafc !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] *,
+    [data-testid="stSidebar"] [data-testid="stWidgetLabel"] *,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {
+        color: #f8fafc !important;
+    }
+    [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMarkdownContainer"] li,
+    [data-testid="stMetricLabel"],
+    [data-testid="stMetricLabel"] *,
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricValue"] *,
+    [data-testid="stMetricDelta"],
+    [data-testid="stMetricDelta"] *,
+    [data-testid="stCaptionContainer"],
+    [data-testid="stCaptionContainer"] * {
+        color: #f8fafc !important;
+    }
+    [data-testid="stWidgetLabel"] *,
+    [data-testid="stSlider"] label,
+    [data-testid="stSlider"] [data-testid="stTickBarMin"],
+    [data-testid="stSlider"] [data-testid="stTickBarMax"] {
+        color: #f8fafc !important;
+    }
+    [data-testid="stSidebar"] [data-baseweb="select"] > div {
+        background: #f8fafc;
+    }
+    [data-testid="stSidebar"] [data-baseweb="select"] *,
+    [role="listbox"] [role="option"] {
+        color: #1f2937 !important;
+    }
+    [data-testid="stSidebar"] [data-baseweb="tag"] {
+        background: #d7aa55;
+    }
+    [data-testid="stSidebar"] [data-baseweb="tag"] * {
+        color: #10141c !important;
+    }
     .block-container { max-width: 1180px; padding-top: 2rem; }
     .cinema-kicker { color: #d7aa55; font-size: .78rem; font-weight: 700; letter-spacing: .18em; }
     .cinema-title { font-size: 2.7rem; line-height: 1.08; font-weight: 750; color: #fff; margin: .35rem 0; }
-    .cinema-subtitle { color: #b8c0cc; font-size: 1.05rem; max-width: 760px; }
-    div[data-testid="stMetric"] { background: #1a2230; border: 1px solid #2c3748; padding: 14px; border-radius: 12px; }
-    div[data-testid="stVerticalBlockBorderWrapper"] { border-color: #303b4c; border-radius: 12px; background: #171e29; }
+    .cinema-subtitle { color: #d5dce6; font-size: 1.05rem; max-width: 760px; }
+    .cinema-note { color: #cbd5e1; font-size: .9rem; margin-top: .6rem; }
+    div[data-testid="stMetric"] {
+        background: #1a2230;
+        border: 1px solid #2c3748;
+        padding: 14px;
+        border-radius: 12px;
+        color: #f8fafc !important;
+    }
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        border-color: #303b4c;
+        border-radius: 12px;
+        background: #171e29;
+    }
     .stButton button { border-radius: 8px; }
     </style>
     """,
@@ -49,7 +104,11 @@ except (OSError, ValueError) as error:
 st.markdown('<div class="cinema-kicker">DESCUBRIMIENTO DE PELÍCULAS</div>', unsafe_allow_html=True)
 st.markdown('<div class="cinema-title">Tu próxima película empieza aquí.</div>', unsafe_allow_html=True)
 st.markdown(
-    '<div class="cinema-subtitle">Elige una película que te guste y encuentra títulos con características similares. Ajusta los filtros para afinar el resultado.</div>',
+    '<div class="cinema-subtitle">Selecciona una película que te guste y descubre otras con géneros y temas similares. Puedes afinar los resultados según tus preferencias.</div>',
+    unsafe_allow_html=True,
+)
+st.markdown(
+    '<div class="cinema-note">Las sugerencias se calculan a partir de la película elegida y los filtros que configures. CinemaMatch no utiliza todavía un historial personal.</div>',
     unsafe_allow_html=True,
 )
 
@@ -61,10 +120,12 @@ year_max = int(movies["year"].max())
 
 with st.sidebar:
     st.markdown("## Explorar")
+    st.caption("1. Elige una película que te guste. 2. Ajusta los filtros. 3. Descubre títulos similares.")
     selected_title = st.selectbox(
-        "Película de referencia",
+        "Una película que te gusta",
         options=movies["title"].tolist(),
         index=movies["title"].tolist().index("Toy Story"),
+        help="Usaremos esta película como punto de partida para encontrar otras parecidas.",
     )
     selected_genres = st.multiselect(
         "Géneros que te interesan",
@@ -79,7 +140,7 @@ with st.sidebar:
         value=(1990, year_max),
     )
     minimum_similarity = st.slider(
-        "Similitud mínima",
+        "Parecido mínimo",
         min_value=0.0,
         max_value=1.0,
         value=0.05,
@@ -125,7 +186,7 @@ if recommendations.empty:
 else:
     cards = st.columns(3)
 
-    for index, movie in enumerate(recommendations.head(6).itertuples()):
+    for index, movie in enumerate(recommendations.itertuples()):
         with cards[index % 3]:
             with st.container(border=True):
                 st.image(
